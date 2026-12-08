@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Your Seat Is Registered! | IND Academy</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pay.css">
+<script src="assets/config.js"></script>
+</head>
+<body data-page="thanks">
+<header class="nav solid" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="IND Academy home"><img src="assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+    <div class="nav-cta"><span data-wa-wrap><a class="btn btn-line sm" href="#" data-wa>WhatsApp Us</a></span></div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="narrow center">
+    <span class="eyebrow" data-if-verified>Payment received</span>
+    <h1 data-if-verified>Your Seat Is <span class="hl">Registered!</span></h1>
+    <span class="eyebrow" data-if-unverified hidden>Seat registration</span>
+    <h1 data-if-unverified hidden>Paid for Your <span class="hl">Seat?</span></h1>
+    <p class="lead" data-if-verified>Your payment for the <span data-v="batchStart">December 17</span> batch is confirmed. <span data-if-group>We're taking you to the batch WhatsApp group now.</span><span data-if-nogroup hidden>We'll add you to the batch WhatsApp group on the number you gave us.</span></p>
+    <p class="fine" data-if-verified hidden>Payment ID: <b data-payid></b></p>
+    <p class="fine" data-if-emailed hidden>We've emailed your confirmation and the balance due date to <b data-paid-email></b>.</p>
+    <p class="lead" data-if-unverified hidden>We couldn't find a confirmed payment in this browser. If you've paid, contact the team below with your name and mobile number, and we'll add you to the batch WhatsApp group.</p>
+
+    <div style="margin-top:30px" data-if-verified>
+      <a class="btn btn-gold lg" data-group href="#">Join the Batch WhatsApp Group</a>
+      <p class="fine">Opening the WhatsApp group in <b id="groupIn">3</b> seconds…</p>
+    </div>
+
+    <div class="ty-help" data-team-wrap>
+      <p data-if-group>If you weren't redirected to the WhatsApp group, please contact the team here.</p>
+      <p data-if-nogroup hidden>If you haven't been added to the WhatsApp group within a day, please contact the team here.</p>
+      <a class="btn btn-green" href="#" data-wa-team>Contact the Team on WhatsApp</a>
+    </div>
+
+    <div class="card-w">
+      <h3>Your remaining balance</h3>
+      <table class="pay" style="margin:6px 0 12px">
+        <tbody>
+          <tr><td>Total course fee</td><td data-emi="fee">₹14,999</td></tr>
+          <tr><td>Registration fee paid</td><td data-v="regFee">₹999</td></tr>
+          <tr class="tot" data-if-no-offer><td>Remaining balance</td><td data-emi="emiBalance">₹14,000</td></tr>
+          <tr class="tot" data-if-offer hidden><td>Balance if you pay in full (<span data-emi="pct">10%</span> off)</td><td data-emi="fullBalance">₹12,600</td></tr>
+          <tr data-if-emi-offer hidden><td>Balance with the 2-month EMI</td><td data-emi="emiBalance">₹14,000</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:18px"><span data-if-emi>Your balance options</span><span data-if-no-emi hidden>Your balance</span></h3>
+      <div class="bal-opts">
+        <div class="bal-opt full">
+          <h4>Pay in full<span data-if-offer hidden> · save <span data-emi="save">₹1,400</span></span></h4>
+          <div class="bal-amt"><span data-emi="fullBalance">₹12,600</span> <s data-emi="fullBalanceOld">₹14,000</s></div>
+          <p>By <span data-v="balanceDueBy">December 16</span>. UPI, debit card, credit card or net banking.<span data-if-offer hidden> <span data-emi="pct">10%</span> discount when you register by <span data-emi="offerEnds">December 10</span> and pay in full.</span></p>
+        </div>
+        <div class="bal-opt loan" data-if-emi>
+          <h4><span data-emi="months">2</span>-month EMI available</h4>
+          <div class="bal-amt"><span data-emi="emiBalance">₹14,000</span></div>
+          <p>Same course fee, paid in instalments. UPI, debit card or credit card.</p>
+        </div>
+      </div>
+
+      <ul class="checks">
+        <li data-if-no-emi><span>Pay the remaining balance in full by <b data-v="balanceDueFull">December 16, 2026</b>. Our team shares the payment details with you on WhatsApp.</span></li>
+        <li data-if-emi hidden><span>Pay the remaining balance in full by <b data-v="balanceDueFull">December 16, 2026</b>, or choose the 2-month EMI. Our team shares the payment details with you on WhatsApp.</span></li>
+        <li><span>All course updates are shared in the batch WhatsApp group before the batch starts.</span></li>
+        <li><span>Classes start on <b data-v="batchStartFull">December 17, 2026</b>.</span></li>
+      </ul>
+      <p class="note">The <span data-v="regFee">₹999</span> registration fee is non-refundable and is adjusted against your total course fee. If the balance (or, on EMI, the first EMI payment) isn't paid by <span data-v="balanceDueBy">December 16</span>, your seat is released.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+        <p class="foot-tag">Learn today. Build your tomorrow.</p>
+      </div>
+      <span data-wa-wrap><a class="btn btn-gold" href="#" data-wa>Chat with us on WhatsApp</a></span>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="digital-marketing.html">AI + Digital Marketing</a></li>
+          <li><a href="software-development.html">AI + Software Development</a></li>
+          <li><a href="video-editing.html">AI + Video Editing</a></li>
+          <li><span class="muted">AI Agent Creation</span><span class="soon">Coming soon</span></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Visit us</h4>
+        <ul class="foot-contact">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><a data-map href="#" target="_blank" rel="noopener"><span data-v="address">H. No. 7-1-28/12/1, 1st floor above Naturals, Lal Bungalow, Ameerpet, Hyderabad, Telangana 500016</span></a></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a data-tel href="#"><span data-v="phone">+91 72860 42944</span></a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><a data-social="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg><a data-social="youtube" href="#" target="_blank" rel="noopener" hidden>YouTube</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><a data-social="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="policies.html#terms">Terms &amp; Conditions</a></li>
+          <li><a href="policies.html#privacy">Privacy Policy</a></li>
+          <li><a href="policies.html#refund">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> IND Academy · Payments secured by Razorpay</p>
+      <p>An initiative of <span data-v="legalName">Brightlume Digital Media Private Limited</span>.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/emi.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
