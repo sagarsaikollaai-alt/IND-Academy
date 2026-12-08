@@ -179,3 +179,8 @@
 .rp-joined h2{font-size:clamp(22px,1rem + 1vw,28px)}
 .rp-joined .rp-notyet-acts{margin-top:14px}
 .rp-joined:focus{outline:0}
+
+/* Seats left + countdown in the DM registration form (moved from the home hero, 2026-12-09) */
+.rp-urgency{justify-content:flex-start;margin:2px 0 20px;padding:14px;border-radius:16px;background:var(--soft,#f5f7fb);border:1px solid var(--line)}
+.rp-urgency .hx-cd{flex-direction:row;flex-wrap:wrap}
+@media (max-width:420px){.rp-urgency{justify-content:center}.rp-urgency .hx-cd{flex-direction:column}}

@@ -113,6 +113,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <span class="rp-notyet-k rp-open-k"><span class="live-dot" aria-hidden="true"></span><span data-v="batchStart">December 17</span> batch · seats open</span>
           <h2>Reserve Your Seat</h2>
           <p class="sub">Fill in your details and join the batch WhatsApp group. Our team will share the batch details with you there.</p>
+          <!-- Seats left + "Batch starts in" countdown (user, 2026-12-09: moved here from the home hero). main.js fills both
+               from config.js (seatsLeft, batchStart, year); the countdown hides itself once the batch has started. -->
+          <div class="hx-urgency rp-urgency">
+            <span class="hx-seats"><span class="hx-faces" aria-hidden="true"><img src="assets/college-class-wide.webp" alt="" width="1400" height="1050"><img src="assets/college-seminar.webp" alt="" width="900" height="1200"><img src="assets/college-class-board.webp" alt="" width="900" height="1200"></span><span class="live-dot" aria-hidden="true"></span><span data-seats-line>Only <span data-v="seats">15</span> seats per batch</span></span>
+            <span class="hx-cd" data-cd-wrap hidden><span class="hx-cd-l">Batch starts in</span><span data-countdown="full" data-cd-base></span></span>
+          </div>
           <form id="regForm" novalidate>
             <label>Full name<input name="name" type="text" autocomplete="name" required minlength="2" placeholder="Your full name"><em></em></label>
             <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"><em></em></label>
