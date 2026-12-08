@@ -34,61 +34,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <main class="page">
   <div class="narrow center">
-    <span class="eyebrow" data-if-verified>Payment received</span>
-    <h1 data-if-verified>Your Seat Is <span class="hl">Registered!</span></h1>
-    <span class="eyebrow" data-if-unverified hidden>Seat registration</span>
-    <h1 data-if-unverified hidden>Paid for Your <span class="hl">Seat?</span></h1>
-    <p class="lead" data-if-verified>Your payment for the <span data-v="batchStart">December 17</span> batch is confirmed. <span data-if-group>We're taking you to the batch WhatsApp group now.</span><span data-if-nogroup hidden>We'll add you to the batch WhatsApp group on the number you gave us.</span></p>
-    <p class="fine" data-if-verified hidden>Payment ID: <b data-payid></b></p>
-    <p class="fine" data-if-emailed hidden>We've emailed your confirmation and the balance due date to <b data-paid-email></b>.</p>
-    <p class="lead" data-if-unverified hidden>We couldn't find a confirmed payment in this browser. If you've paid, contact the team below with your name and mobile number, and we'll add you to the batch WhatsApp group.</p>
-
-    <div style="margin-top:30px" data-if-verified>
-      <a class="btn btn-gold lg" data-group href="#">Join the Batch WhatsApp Group</a>
-      <p class="fine">Opening the WhatsApp group in <b id="groupIn">3</b> seconds…</p>
+    <span class="eyebrow">IND Academy</span>
+    <h1>Thank <span class="hl">You!</span></h1>
+    <p class="lead">We've got your details. Our team will contact you on WhatsApp with the batch details.</p>
+    <div class="ty-help">
+      <p>Questions? Message the team on WhatsApp.</p>
+      <a class="btn btn-green" href="#" data-wa>Contact the Team on WhatsApp</a>
     </div>
-
-    <div class="ty-help" data-team-wrap>
-      <p data-if-group>If you weren't redirected to the WhatsApp group, please contact the team here.</p>
-      <p data-if-nogroup hidden>If you haven't been added to the WhatsApp group within a day, please contact the team here.</p>
-      <a class="btn btn-green" href="#" data-wa-team>Contact the Team on WhatsApp</a>
-    </div>
-
-    <div class="card-w">
-      <h3>Your remaining balance</h3>
-      <table class="pay" style="margin:6px 0 12px">
-        <tbody>
-          <tr><td>Total course fee</td><td data-emi="fee">₹14,999</td></tr>
-          <tr><td>Registration fee paid</td><td data-v="regFee">₹999</td></tr>
-          <tr class="tot" data-if-no-offer><td>Remaining balance</td><td data-emi="emiBalance">₹14,000</td></tr>
-          <tr class="tot" data-if-offer hidden><td>Balance if you pay in full (<span data-emi="pct">10%</span> off)</td><td data-emi="fullBalance">₹12,600</td></tr>
-          <tr data-if-emi-offer hidden><td>Balance with the 2-month EMI</td><td data-emi="emiBalance">₹14,000</td></tr>
-        </tbody>
-      </table>
-
-      <h3 style="margin-top:18px"><span data-if-emi>Your balance options</span><span data-if-no-emi hidden>Your balance</span></h3>
-      <div class="bal-opts">
-        <div class="bal-opt full">
-          <h4>Pay in full<span data-if-offer hidden> · save <span data-emi="save">₹1,400</span></span></h4>
-          <div class="bal-amt"><span data-emi="fullBalance">₹12,600</span> <s data-emi="fullBalanceOld">₹14,000</s></div>
-          <p>By <span data-v="balanceDueBy">December 16</span>. UPI, debit card, credit card or net banking.<span data-if-offer hidden> <span data-emi="pct">10%</span> discount when you register by <span data-emi="offerEnds">December 10</span> and pay in full.</span></p>
-        </div>
-        <div class="bal-opt loan" data-if-emi>
-          <h4><span data-emi="months">2</span>-month EMI available</h4>
-          <div class="bal-amt"><span data-emi="emiBalance">₹14,000</span></div>
-          <p>Same course fee, paid in instalments. UPI, debit card or credit card.</p>
-        </div>
-      </div>
-
-      <ul class="checks">
-        <li data-if-no-emi><span>Pay the remaining balance in full by <b data-v="balanceDueFull">December 16, 2026</b>. Our team shares the payment details with you on WhatsApp.</span></li>
-        <li data-if-emi hidden><span>Pay the remaining balance in full by <b data-v="balanceDueFull">December 16, 2026</b>, or choose the 2-month EMI. Our team shares the payment details with you on WhatsApp.</span></li>
-        <li><span>All course updates are shared in the batch WhatsApp group before the batch starts.</span></li>
-        <li><span>Classes start on <b data-v="batchStartFull">December 17, 2026</b>.</span></li>
-      </ul>
-      <p class="note">The <span data-v="regFee">₹999</span> registration fee is non-refundable and is adjusted against your total course fee. If the balance (or, on EMI, the first EMI payment) isn't paid by <span data-v="balanceDueBy">December 16</span>, your seat is released.</p>
-    </div>
-
+    <p style="margin-top:24px"><a class="btn btn-line" href="index.html">← Back to Home</a></p>
   </div>
 </main>
 
@@ -133,12 +86,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
     </div>
     <div class="foot-bottom">
-      <p>© <span id="year">2026</span> IND Academy · Payments secured by Razorpay</p>
+      <p>© <span id="year">2026</span> IND Academy</p>
       <p>An initiative of <span data-v="legalName">Brightlume Digital Media Private Limited</span>.</p>
     </div>
   </div>
 </footer>
-<script src="assets/emi.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>

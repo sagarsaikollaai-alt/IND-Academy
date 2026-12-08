@@ -693,7 +693,7 @@
           $("[data-fr-name]", res).textContent = p.name;
           $("[data-fr-why]", res).textContent = why;
           $("[data-fr-batch]", res).textContent = cfg.batchStart || "Not started yet";
-          $("[data-fr-fee]", res).textContent = cfg.courseFee ? inr(cfg.courseFee) : "Ask us";
+          var frFee = $("[data-fr-fee]", res); if (frFee) frFee.textContent = cfg.courseFee ? inr(cfg.courseFee) : "Ask us";   // v18: no fee on the page
           $("[data-fr-link]", res).href = p.url;
           $("[data-fr-cb]", res).setAttribute("data-course", p.name);
           show(qs.length);
@@ -1159,8 +1159,9 @@
     kick();
   })();
 
-  /* ---------- v15 TALK TO A COUNSELLOR: no callback requests. Every counselling button opens a chooser with
-     two ways to reach us: WhatsApp (opens the chat with a ready message) or Call (opens the phone's dial pad). ---------- */
+  /* ---------- v15 TALK TO A COUNSELLOR: every counselling button opens a chooser with WhatsApp (opens the chat
+     with a ready message), Call (opens the phone's dial pad) and, since v18 (user, 2026-12-08: "keep both options"),
+     a Request-a-Callback form (name + mobile → Google Sheet, type "callback"). The same form is on the page too. ---------- */
   (function () {
     var C = BASE || S, wa = String(C.whatsapp || "").replace(/\D/g, ""), tels = [C.phone, C.phone2].filter(function (p) { return p && String(p).trim(); });
     var telHref = function (p) { return "tel:" + String(p).replace(/[^\d+]/g, ""); };
@@ -1177,6 +1178,7 @@
     });
     var I_WA = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>';
     var I_CALL = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
+    var I_CB = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2h8v8"/><path d="m22 2-7 7"/><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3"/></svg>';
     var m = document.createElement("div");
     m.className = "modal ct-modal"; m.id = "ctModal"; m.hidden = true;
     m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "ctTitle");
@@ -1185,6 +1187,14 @@
       '<h3 id="ctTitle">Talk to a Counsellor</h3><p class="ct-sub" data-ct-sub></p>' +
       (wa ? '<a class="cbc-opt cbc-wa" data-ct-wa target="_blank" rel="noopener" href="#"><span class="cbc-ic">' + I_WA + '</span><span><b>Chat on WhatsApp</b><small>Opens WhatsApp with a ready message</small></span><i aria-hidden="true">→</i></a>' : "") +
       tels.map(function (p) { return '<a class="cbc-opt cbc-call" href="' + telHref(p) + '"><span class="cbc-ic">' + I_CALL + '</span><span><b>Call ' + p + '</b><small>Opens your phone\'s dial pad</small></span><i aria-hidden="true">→</i></a>'; }).join("") +
+      '<button class="cbc-opt cbc-cb" type="button" data-ct-cb aria-expanded="false"><span class="cbc-ic">' + I_CB + '</span><span><b>Request a callback</b><small>Leave your number and we\'ll call you</small></span><i aria-hidden="true">→</i></button>' +
+      '<form class="cb-form plain cbx" data-cbx novalidate hidden>' +
+        '<label><span>Full name</span><input name="name" autocomplete="name" required><em></em></label>' +
+        '<label><span>Mobile number</span><input name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required><em></em></label>' +
+        '<input type="hidden" name="course" value="">' +
+        '<button class="btn btn-gold" type="submit">Request a Callback</button>' +
+        '<div class="cb-done" hidden><b>Thank you!</b><p>Our team will call you soon.</p></div>' +
+      '</form>' +
       '<p class="cbc-note">Free counselling in Telugu or English.</p></div>';
     document.body.appendChild(m);
     var last = null;
@@ -1198,6 +1208,11 @@
         ? "The " + course + " batch hasn't started yet, so registrations aren't open. Call or WhatsApp us on <b>" + (tels[0] || "") + "</b> and we'll tell you when the batch starts."
         : course ? "Questions about " + course + "? Reach us directly, whichever is easier for you."
                  : "Not sure which program fits you? Reach us directly, whichever is easier for you.";
+      // the callback form starts closed and empty each time; it carries the course of the button that opened it
+      var cf = $("[data-cbx]", m), cb = $("[data-ct-cb]", m);
+      if (cf) { cf.reset(); cf.hidden = true; cf.elements.course.value = course || ""; var dn = $(".cb-done", cf); if (dn) dn.hidden = true;
+        $$("label.bad", cf).forEach(function (l) { l.classList.remove("bad"); $("em", l).textContent = ""; }); }
+      if (cb) { cb.hidden = false; cb.setAttribute("aria-expanded", "false"); }
       m.hidden = false; document.documentElement.classList.add("ct-open");
       var f = $(".cbc-opt", m); if (f) f.focus();
     };
@@ -1208,10 +1223,47 @@
       e.preventDefault(); e.stopImmediatePropagation();
       var ny = b.getAttribute("data-notyet");
       openCt(ny || b.getAttribute("data-callback-open") || b.getAttribute("data-course") || "", b, !!ny);
+      if (b.hasAttribute("data-cb-form")) { var cbo = $("[data-ct-cb]", m); if (cbo) cbo.click(); }   // "Request a Callback" buttons
     }, true);
     m.addEventListener("click", function (e) {
       if (e.target.closest("[data-ct-close]")) close();
-      else if (e.target.closest(".cbc-opt")) setTimeout(close, 300);
+      else if (e.target.closest("[data-ct-cb]")) {
+        var cf = $("[data-cbx]", m), cb = e.target.closest("[data-ct-cb]");
+        cf.hidden = false; cb.hidden = true; cb.setAttribute("aria-expanded", "true");
+        cf.elements.name.focus();
+      }
+      else if (e.target.closest("a.cbc-opt")) setTimeout(close, 300);
+    });
+
+    // Request-a-Callback forms (the one in the chooser above and the one in each page's #callback section)
+    var cbxRules = {
+      name: function (v) { return v.trim().length >= 2 ? "" : "Please enter your name."; },
+      mobile: function (v) { return /^[6-9]\d{9}$/.test(v.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "")) ? "" : "Enter a valid 10-digit mobile number."; }
+    };
+    $$("form[data-cbx]").forEach(function (f) {
+      var chk = function (input) {
+        var rule = cbxRules[input.name]; if (!rule) return true;
+        var msg = rule(input.value), label = input.closest("label");
+        label.classList.toggle("bad", !!msg); $("em", label).textContent = msg; return !msg;
+      };
+      $$("input:not([type=hidden])", f).forEach(function (i) { i.addEventListener("blur", function () { if (i.value) chk(i); }); });
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!$$("input:not([type=hidden])", f).map(chk).every(Boolean)) { var bad = $("label.bad input", f); if (bad) bad.focus(); return; }
+        var course = f.elements.course ? f.elements.course.value : "";
+        if (course === "Help me choose") course = "";
+        var d = { type: "callback", name: f.elements.name.value.trim(), mobile: f.elements.mobile.value.replace(/\D/g, "").slice(-10),
+          email: "", course: course, source: "callback-form", page: location.href, time: new Date().toISOString() };
+        track("Lead", { content_name: (course || "Help me choose") + " callback" });
+        var hook = C.leadWebhook && !/YOUR_|PASTE|CHANGE|example/i.test(C.leadWebhook) ? C.leadWebhook : "";
+        if (hook) {
+          try { fetch(hook, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) }); } catch (x) {}
+        } else if (wa) {
+          // no Google Sheet connected: send the request to the team on WhatsApp instead
+          window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent("Hi IND Academy, please call me back.\nName: " + d.name + "\nMobile: " + d.mobile + (course ? "\nProgram: " + course : "")), "_blank", "noopener");
+        }
+        var done = $(".cb-done", f); if (done) { done.hidden = false; done.setAttribute("tabindex", "-1"); done.focus(); }
+      });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) close(); });
   })();

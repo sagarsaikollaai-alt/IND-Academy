@@ -1371,3 +1371,17 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
   .announce>.wrap:not(.of-bar)>a{flex:none}
 }
 @media (max-width:400px){.announce .of-bar{gap:5px}}
+
+/* v18 callback form: Request a callback next to Call / WhatsApp (page panel + Talk-to-a-Counsellor pop-up) */
+.cbc-or{display:flex;align-items:center;gap:12px;margin:2px 0;color:var(--ink-2);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.cbc-or::before,.cbc-or::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.cbx{display:grid;gap:12px}
+.cbx-h{margin:0;display:grid;gap:2px}
+.cbx-h b{font-size:17px}
+.cbx-h small{font-size:13px;color:var(--ink-2)}
+.cbx .btn{width:100%;margin-top:2px}
+.cbc-cb{font:inherit;text-align:left;width:100%;cursor:pointer}
+.cbc-cb .cbc-ic{background:#fff4e0;color:#b25e09}
+.cbc-cb:hover,.cbc-cb:focus-visible{border-color:#d08a1c;box-shadow:0 10px 24px rgba(208,138,28,.14)}
+.ct-box .cbx .cb-done{border-radius:12px}
+.cb-done:focus{outline:0}

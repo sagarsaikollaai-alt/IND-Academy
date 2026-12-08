@@ -92,7 +92,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
   </section>
 
-  <!-- 4. DM: form → Google Sheet → batch WhatsApp group (assets/register.js, no payment). SD/VE: inquire by call/WhatsApp. Right: course and fee details. -->
+  <!-- 4. DM: form → Google Sheet → batch WhatsApp group (assets/register.js, no payment). SD/VE: inquire by call/WhatsApp. Right: course details (no fees anywhere, user 2026-12-08). -->
   <section class="rp-book" id="book">
     <div class="wrap">
      <div class="rp-grid">
@@ -100,10 +100,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="rp-notyet" data-if-notyet hidden>
           <span class="rp-notyet-k">Batch not started yet</span>
           <h2>Inquire About the Details</h2>
-          <p class="sub">The next <span data-emi="course">AI + Video Editing</span> batch hasn't started yet, so we're not taking registrations or payments for it right now. Call or WhatsApp us for the course details and we'll tell you when the batch starts.</p>
+          <p class="sub">The next <span data-emi="course">AI + Video Editing</span> batch hasn't started yet, so we're not taking registrations for it right now. Call or WhatsApp us for the course details and we'll tell you when the batch starts.</p>
           <div class="rp-notyet-acts">
             <a class="btn btn-gold lg" href="tel:+917286042944" data-contact-call>Call +91 72860 42944</a>
             <a class="btn btn-green lg" href="https://wa.me/917286042944" target="_blank" rel="noopener" data-contact-wa>WhatsApp Us</a>
+            <button class="btn btn-line lg" type="button" data-callback-open="AI + Digital Marketing" data-cb-form>Request a Callback</button>
           </div>
           <p class="rp-notyet-dm">Looking for a batch that's open now? <a href="register.html">AI + Digital Marketing starts <span data-dm-start>December 17</span></a>.</p>
         </div>
@@ -111,7 +112,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
          <div data-join-step>
           <span class="rp-notyet-k rp-open-k"><span class="live-dot" aria-hidden="true"></span><span data-v="batchStart">December 17</span> batch · seats open</span>
           <h2>Reserve Your Seat</h2>
-          <p class="sub">Fill in your details and join the batch WhatsApp group. Our team will share the fee details with you there.</p>
+          <p class="sub">Fill in your details and join the batch WhatsApp group. Our team will share the batch details with you there.</p>
           <form id="regForm" novalidate>
             <label>Full name<input name="name" type="text" autocomplete="name" required minlength="2" placeholder="Your full name"><em></em></label>
             <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"><em></em></label>
@@ -131,7 +132,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 </select><em></em></label>
             </div>
             <button class="btn btn-gold block lg" type="submit" data-join-btn>Submit &amp; Join the Group</button>
-            <p class="form-note">Questions first? <a href="tel:+917286042944" data-contact-call>Call us</a> or <a href="https://wa.me/917286042944" target="_blank" rel="noopener" data-contact-wa>WhatsApp us</a>.</p>
+            <p class="form-note">Questions first? <a href="tel:+917286042944" data-contact-call>Call us</a>, <a href="https://wa.me/917286042944" target="_blank" rel="noopener" data-contact-wa>WhatsApp us</a> or <button class="link-btn" type="button" data-callback-open="AI + Digital Marketing" data-cb-form>request a callback</button>.</p>
           </form>
          </div>
          <div class="rp-joined" data-joined hidden>
@@ -147,22 +148,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
       </div>
 
-      <aside class="card-w rp-info" aria-label="Course and fee details">
+      <aside class="card-w rp-info" aria-label="Course details">
         <h3><span data-emi="course">AI + Digital Marketing</span></h3>
         <p class="rp-seats" data-seats-wrap><span class="live-dot" aria-hidden="true"></span><span data-seats-line>Only <span data-v="seats">15</span> seats per batch</span></p>
 
-        <section class="rp-sec">
-          <h4><span class="rp-n">1</span>Fee</h4>
-          <table class="fee-rows">
-            <tbody>
-              <tr><td>Course fee</td><td data-emi="fee">₹14,999</td></tr>
-            </tbody>
-          </table>
-          <p class="plan-lead rp-fee-line">Pay in full<span data-if-emi> or in a <span data-emi="months">2</span>-month EMI. Same fee either way</span>.</p>
-        </section>
 
         <section class="rp-sec">
-          <h4><span class="rp-n">2</span>What the course covers</h4>
+          <h4><span class="rp-n">1</span>What the course covers</h4>
           <ul class="rp-facts">
             <li><span>Duration</span><b>2 months</b></li>
             <li><span>Timings</span><b>10 AM – 4 PM daily</b></li>
@@ -174,7 +166,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </section>
 
         <section class="rp-sec">
-          <h4><span class="rp-n">3</span>What you'll learn</h4>
+          <h4><span class="rp-n">2</span>What you'll learn</h4>
           <ul class="rp-learn" data-only-course="digital-marketing">
             <li><b>Digital marketing foundations:</b> social media marketing, content strategy, SEO and audience research</li>
             <li><b>AI &amp; performance marketing:</b> ChatGPT and AI tools, Meta Ads, Google Ads, lead generation and campaign analysis</li>
@@ -193,7 +185,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </section>
 
         <section class="rp-sec">
-          <h4><span class="rp-n">4</span>What you get</h4>
+          <h4><span class="rp-n">3</span>What you get</h4>
           <div class="rp-get">
             <div><h5>During the course</h5>
               <ul class="checks"><li><span>Live classes with your trainer</span></li><li><span>Daily doubt sessions</span></li><li><span>Practical projects with AI tools</span></li></ul></div>
@@ -201,7 +193,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               <ul class="checks"><li><span>A portfolio of your projects</span></li><li><span>Resume help and mock interviews</span></li><li><span>Job support until you're hired</span></li></ul></div>
           </div>
         </section>
-        <p class="emi-fine">Our team shares the fee payment details with you on WhatsApp.</p>
       </aside>
      </div>
     </div>
@@ -254,7 +245,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
     </div>
     <div class="foot-bottom">
-      <p>© <span id="year">2026</span> IND Academy · Payments secured by Razorpay</p>
+      <p>© <span id="year">2026</span> IND Academy</p>
       <p>An initiative of <span data-v="legalName">Brightlume Digital Media Private Limited</span>.</p>
     </div>
   </div>
