@@ -131,6 +131,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   <option value="video-editing">AI + Video Editing</option>
                 </select><em></em></label>
             </div>
+            <!-- About you (user, 2026-12-09): age, what they do now, why they want the course, where they live. All required; saved to the Sheet. -->
+            <div class="rp-two">
+              <label>Age<input name="age" type="number" inputmode="numeric" min="14" max="70" required placeholder="e.g. 21"><em></em></label>
+              <label>Where are you from?<input name="location" type="text" autocomplete="address-level2" required placeholder="e.g. Hyderabad"><em></em></label>
+            </div>
+            <label>What are you doing now?
+              <select name="status" required>
+                <option value="" selected disabled>Choose</option>
+                <option>Studying (college student)</option>
+                <option>Fresher (finished studies, not working yet)</option>
+                <option>Working (in a job)</option>
+                <option>Looking for a job</option>
+                <option>Running a business</option>
+                <option>Other</option>
+              </select><em></em></label>
+            <label>Why do you want to learn this course?
+              <select name="reason" required>
+                <option value="" selected disabled>Choose</option>
+                <option>To get a job</option>
+                <option>To switch to a better job</option>
+                <option>To grow my own business</option>
+                <option>To do freelancing</option>
+                <option>Other</option>
+              </select><em></em></label>
             <button class="btn btn-gold block lg" type="submit" data-join-btn>Submit &amp; Join the Group</button>
             <p class="form-note">Questions first? <a href="tel:+917286042944" data-contact-call>Call us</a>, <a href="https://wa.me/917286042944" target="_blank" rel="noopener" data-contact-wa>WhatsApp us</a> or <button class="link-btn" type="button" data-callback-open="AI + Digital Marketing" data-cb-form>request a callback</button>.</p>
           </form>

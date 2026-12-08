@@ -1,6 +1,7 @@
 /* =====================================================================
    register.html: "Submit & Join the Group" (no payment; user, 2026-12-08).
-   1. Checks the form (name, email, mobile, online/offline, course).
+   1. Checks the form (name, email, mobile, online/offline, course, and since 2026-12-09: age, where they're
+      from, what they're doing now, why they want the course).
    2. Saves it to the Google Sheet: POST to config.js → leadWebhook (the Apps Script web app,
       netlify/google-sheet.gs). Plain-text body + no-cors, because Apps Script doesn't answer CORS preflight.
    3. Shows "Thank you" and opens the batch WhatsApp group (config.js → whatsappGroup) after 3 seconds,
@@ -45,7 +46,12 @@
     mobile: function (v) { return /^[6-9]\d{9}$/.test(v.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "")) ? "" : "Enter a valid 10-digit Indian mobile number."; },
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Enter a valid email address."; },
     mode: function (v) { return v ? "" : "Please choose online or offline."; },
-    course: function (v) { return v ? "" : "Please choose a course."; }
+    course: function (v) { return v ? "" : "Please choose a course."; },
+    // About you (user, 2026-12-09)
+    age: function (v) { var n = +String(v).trim(); return /^\d{1,2}$/.test(String(v).trim()) && n >= 14 && n <= 70 ? "" : "Please enter your age (14 to 70)."; },
+    location: function (v) { return v.trim().length >= 2 ? "" : "Please enter your city or town."; },
+    status: function (v) { return v ? "" : "Please choose what you're doing now."; },
+    reason: function (v) { return v ? "" : "Please choose why you want to learn this course."; }
   };
   var check = function (el) {
     var rule = rules[el.name]; if (!rule) return true;
@@ -74,6 +80,10 @@
       mobile: f.elements.mobile.value.replace(/\D/g, "").slice(-10),
       email: f.elements.email.value.trim(),
       mode: f.elements.mode.value,
+      age: String(f.elements.age.value).trim(),
+      status: f.elements.status.value,
+      reason: f.elements.reason.value,
+      location: f.elements.location.value.trim(),
       course: C.name,
       courseKey: key,
       batch: C.batchStart || "",
