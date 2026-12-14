@@ -27,6 +27,8 @@
   if (C) for (k in C) S[k] = C[k];
   var E = S.emi || {};
   var courseName = C ? C.name : "AI Growth Marketing";
+  // v23: "17 December" instead of "December 17"
+  var dmDate = function (s) { var m = String(s || "").trim().match(/^([A-Za-z]+)\s+(\d{1,2})$/); return m ? m[2] + " " + m[1] : s; };
   if (C && C.name) document.title = document.title.replace("AI Growth Marketing", C.name);
   // register.html?c=…: "Talk to a Counsellor" asks about this course; the Programs menu marks it.
   if (body.getAttribute("data-page") === "register") {
@@ -77,14 +79,16 @@
 
   /* Only courses with a batch date (and onlineBooking not false) take registrations. Right now that's
      AI Growth Marketing only (user, 2026-12-08); the others show "Batch not started yet" + call/WhatsApp. */
-  var bookingOpen = !!(S.batchStart && fee && (!C || C.onlineBooking !== false));
+  // v24 (user, 2026-12-14): a program with no start date but applicationsOpen (Product Deployment Engineer,
+  // Motion Systems Designer: "January") also gets the application form; submit opens its own WhatsApp group.
+  var bookingOpen = !!(fee && (S.batchStart ? (!C || C.onlineBooking !== false) : (C && C.applicationsOpen)));
   show("[data-if-booking]", bookingOpen);
   show("[data-if-notyet]", !bookingOpen);
   // Call / WhatsApp buttons (register.html takes no online payment): reserve a seat (open batch) or ask about the next one.
   var ph = String(BASE.phone || "").replace(/[^\d+]/g, "");
   var contactMsg = bookingOpen
-    ? "Hi IND Academy, I want to reserve a seat in the " + courseName + " program" + (S.batchStart ? " (" + S.batchStart + " batch)" : "") + "."
-    : "Hi IND Academy, please tell me when the next " + courseName + " batch starts.";
+    ? "Hi IND Academy, I want to reserve a seat in the " + courseName + " program" + (S.batchStart ? " (founding intake, " + dmDate(S.batchStart) + ")" : "") + "."
+    : "Hi IND Academy, I'd like to join the waitlist for the " + courseName + " program (January intake).";
   $$("[data-contact-call]").forEach(function (a) { if (ph) { a.href = "tel:" + ph; a.textContent = "Call " + BASE.phone; } });
   $$("[data-contact-wa]").forEach(function (a) {
     var w = isPlaceholder(BASE.whatsapp) ? "" : "https://wa.me/" + BASE.whatsapp + "?text=" + encodeURIComponent(contactMsg);
@@ -92,7 +96,7 @@
   });
   if (!bookingOpen) {
     body.classList.add("notyet");
-    $$("[data-dm-start]").forEach(function (el) { el.textContent = BASE.batchStart || ""; });
+    $$("[data-dm-start]").forEach(function (el) { el.textContent = dmDate(BASE.batchStart || ""); });
     if (!BASE.batchStart) $$(".rp-notyet-dm").forEach(function (el) { el.hidden = true; });
   }
 

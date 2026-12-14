@@ -15,7 +15,7 @@
 
   var COURSES = {
     "digital-marketing": {
-      pre: "AI", name: "Growth Marketing", scene: "dm", open: true,
+      pre: "AI", name: "Growth Marketing", dur: "12 weeks", scene: "dm", open: true,
       learn: ["Meta Ads & Google Ads", "Digital Marketing Foundations", "AI & Performance Marketing"],
       win: "Ads Manager · New campaign", act: "Publish", toast: "Campaign published",
       prompt: "Write 3 ad headlines for my campaign",
@@ -23,15 +23,15 @@
       folio: ["Practice campaign", "Ad creatives", "Reports"]
     },
     "software-development": {
-      pre: "Product", name: "Deployment Engineer", scene: "sd", open: false,
-      learn: ["Python · Java · SQL", "C# & ASP.NET · Front-end", "Git & GitHub"],
+      pre: "Product", name: "Deployment Engineer", dur: "6 months", scene: "sd", open: false,
+      learn: ["Python · Java · MERN", "Build & deploy full stack", "Git & GitHub"],
       win: "app.py", act: "Run", toast: "All tests passed",
       prompt: "Explain this error and fix it",
       ai: ["Coding with AI", "ChatGPT", "Claude"],
       folio: ["Practical projects", "GitHub portfolio", "Resume"]
     },
     "video-editing": {
-      pre: "Motion", name: "Systems Designer", scene: "ve", open: false,
+      pre: "Motion", name: "Systems Designer", dur: "8 weeks", scene: "ve", open: false,
       learn: ["Adobe Premiere Pro", "Colour, audio & titles", "Reels, Shorts & YouTube"],
       win: "Premiere Pro · Reel edit", act: "Export", toast: "Reel exported · 9:16",
       prompt: "Add captions and cut the silences",
@@ -40,7 +40,7 @@
     }
   };
   var C = COURSES[key] || COURSES["digital-marketing"];
-  var CTA = C.open ? "Register now" : "Ask about the next batch";
+  var CTA = C.open ? "Apply now" : "Join the waitlist";
 
   /* ---------- timeline (seconds). Picture and sound both read from here. ---------- */
   var BPM = 128, BEAT = 60 / BPM, BAR = 4 * BEAT, DUR = 8 * BAR;            // 0.46875 / 1.875 / 15
@@ -86,7 +86,7 @@
   box.className = "player promo";
   box.removeAttribute("tabindex");
   box.setAttribute("role", "img");
-  box.setAttribute("aria-label", C.pre + " " + C.name + " at IND Academy: a two-month program taught in Telugu. You learn " +
+  box.setAttribute("aria-label", C.pre + " " + C.name + " at IND Academy: a " + C.dur + " program, live online classes in Telugu. You learn " +
     C.learn.join(", ") + ", build real projects, work faster with AI, and finish with a portfolio. Support until you get the job. Classes in Ameerpet, Hyderabad.");
 
   /* course window contents */
@@ -120,7 +120,7 @@
     '<div class="pm-a pm-bg"></div><div class="pm-a pm-blob b1"></div><div class="pm-a pm-blob b2"></div>' +
     '<div class="pm-a pm-bars">' + bars + '</div>' +
     // hook / end (shared title)
-    '<div class="pm-a pm-eyebrow"><span class="pm-mk">' + LOGO + '</span>IND Academy<span class="pm-dot"></span>2-month course</div>' +
+    '<div class="pm-a pm-eyebrow"><span class="pm-mk">' + LOGO + '</span>IND Academy<span class="pm-dot"></span>' + C.dur + ' · Online · Live</div>' +
     '<div class="pm-a pm-endlogo"><span class="pm-mk">' + LOGO + '</span><b>IND Academy</b></div>' +
     '<div class="pm-a pm-title"><span class="pm-pre">' + C.pre + '</span> ' + esc(C.name) + '</div>' +
     '<div class="pm-a pm-sub">Taught in Telugu<span class="pm-dot"></span>Classes in Ameerpet, Hyderabad</div>' +
@@ -138,7 +138,7 @@
     C.ai.map(function (s, i) { return '<div class="pm-a pm-chip" data-i="' + i + '"><span class="pm-sp">' + SPARK + '</span>' + esc(s) + '</div>'; }).join("") +
     '<div class="pm-a pm-burst"></div>' +
     // hero
-    '<div class="pm-a pm-h1"><span>Job-ready</span><span class="pm-blue">in 2 months</span></div>' +
+    '<div class="pm-a pm-h1"><span>Job-ready</span><span class="pm-blue">in ' + C.dur + '</span></div>' +
     '<div class="pm-a pm-card pm-folio"><div class="pm-f-h"><b>Your portfolio</b><span>' + esc(C.pre + " " + C.name) + '</span></div><div class="pm-tiles">' +
       C.folio.map(function (s, i) { return '<div class="pm-tile t' + i + '"><div class="pm-th"></div><b>' + esc(s) + '</b></div>'; }).join("") + '</div></div>' +
     // support

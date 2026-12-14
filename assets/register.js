@@ -26,13 +26,14 @@
     if (!c) o.name = "AI Growth Marketing";
     return o;
   };
-  var isOpen = function (c) { return !!(c.batchStart && c.courseFee && c.onlineBooking !== false); };
+  // open = a start date (and online booking on), or no date yet but applications open (v24)
+  var isOpen = function (c) { return !!(c.courseFee && (c.batchStart ? c.onlineBooking !== false : c.applicationsOpen)); };
 
   /* Course picker: only courses with a running batch can be picked */
   var csel = $("[data-course-select]", f);
   if (csel) {
     $$("option", csel).forEach(function (o) {
-      if (!isOpen(cfg(o.value)) && o.value !== here) { o.disabled = true; o.textContent += " (batch not started yet)"; }
+      if (!isOpen(cfg(o.value)) && o.value !== here) { o.disabled = true; o.textContent += " (applications open: January)"; }
     });
     if ($("option[value='" + here + "']", csel)) csel.value = here;
     csel.addEventListener("change", function () {
@@ -45,7 +46,7 @@
     name: function (v) { return v.trim().length >= 2 ? "" : "Please enter your full name."; },
     mobile: function (v) { return /^[6-9]\d{9}$/.test(v.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "")) ? "" : "Enter a valid 10-digit Indian mobile number."; },
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Enter a valid email address."; },
-    mode: function (v) { return v ? "" : "Please choose online or offline."; },
+    mode: function (v) { return v ? "" : "Please choose a mode."; },
     course: function (v) { return v ? "" : "Please choose a course."; },
     // About you (user, 2026-12-09)
     age: function (v) { var n = +String(v).trim(); return /^\d{1,2}$/.test(String(v).trim()) && n >= 14 && n <= 70 ? "" : "Please enter your age (14 to 70)."; },
@@ -119,7 +120,7 @@
     $$("[data-if-nojoingroup]").forEach(function (el) { el.hidden = !!group; });
     $$("[data-join-group]").forEach(function (a) { if (group) a.href = group; else a.hidden = true; });
     var help = isPlaceholder(BASE.whatsapp) ? "" : "https://wa.me/" + BASE.whatsapp + "?text=" + encodeURIComponent(
-      "Hi IND Academy, I registered for the " + C.name + " program" + (C.batchStart ? " (" + C.batchStart + " batch)" : "") +
+      "Hi IND Academy, I registered for the " + C.name + " program" + (C.batchStart ? " (founding intake)" : C.applicationsOpen ? " (" + C.applicationsOpen + " intake)" : "") +
       " on the website but couldn't join the WhatsApp group.\nName: " + who.name + "\nMobile: " + who.mobile);
     $$("[data-join-help]").forEach(function (a) { if (help) a.href = help; else a.closest("p").hidden = true; });
     if (box) { box.setAttribute("tabindex", "-1"); box.scrollIntoView({ block: "center", behavior: "smooth" }); box.focus({ preventScroll: true }); }

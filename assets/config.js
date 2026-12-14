@@ -57,7 +57,7 @@ window.SITE = {
   // until the batch starts, then hides it. Only keep this if the next batch really costs regularFee
   // (a "regular" price that is never charged is a misleading price claim). null = hide.
   regularFee: 24999,
-  courseDuration: "two-month",
+  courseDuration: "12 weeks",      // AI Growth Marketing (v23); course pages say "It runs for 12 weeks"
   batchStart: "December 17",
   balanceDueBy: "December 16",   // full fee due by this date ("Fee payment deadline")
   year: 2026,
@@ -100,6 +100,7 @@ window.SITE = {
   courses: {
     "software-development": {
       name: "Product Deployment Engineer",
+      courseDuration: "6 months",
       demoVideo: { src: "", poster: "" },   // own preview video (MP4 in assets/); empty = "coming soon" card
       courseFee: 14999,
       regularFee: 24999,          // next batch fee (launch price above is for this batch only)
@@ -110,10 +111,12 @@ window.SITE = {
       seats: null,               // e.g. 15
       onlineBooking: false,      // no ₹999 payments until this batch is announced
       razorpayLink: "",          // ₹999 Payment Page for this course (no-API mode)
-      whatsappGroup: ""          // this batch's WhatsApp group invite link
+      applicationsOpen: "January",   // no start date yet, but the application form is open (v24, user 2026-12-14)
+      whatsappGroup: "https://chat.whatsapp.com/BpPMSK656yY8FQ1dd7MoSL"   // Product Deployment Engineer group: the form opens it after submit
     },
     "video-editing": {
       name: "Motion Systems Designer",
+      courseDuration: "8 weeks",
       demoVideo: { src: "", poster: "" },   // own preview video (MP4 in assets/); empty = "coming soon" card
       courseFee: 14999,
       regularFee: 24999,          // next batch fee (launch price above is for this batch only)
@@ -124,7 +127,8 @@ window.SITE = {
       seats: null,
       onlineBooking: false,      // no ₹999 payments until this batch is announced
       razorpayLink: "",
-      whatsappGroup: ""
+      applicationsOpen: "January",   // no start date yet, but the application form is open (v24)
+      whatsappGroup: "https://chat.whatsapp.com/He17Tyo4md18bxxLN48Pz0"   // Motion Systems Designer group: the form opens it after submit
     }
   },
 

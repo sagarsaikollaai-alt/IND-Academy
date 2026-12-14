@@ -1385,3 +1385,12 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
 .cbc-cb:hover,.cbc-cb:focus-visible{border-color:#d08a1c;box-shadow:0 10px 24px rgba(208,138,28,.14)}
 .ct-box .cbx .cb-done{border-radius:12px}
 .cb-done:focus{outline:0}
+
+/* v23 positioning: plain skill line with each program name, the client-work line, intake/menu text */
+.pc-skill{margin:6px 0 -2px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink,#1d5bd8)}
+.pc-edge{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:14px;font-weight:600;color:var(--ink)}
+.pc-edge::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:#e6f7ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230ea56b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.hero-skill{margin:0 0 10px}
+/* v23b card facts: intake + duration on one row, "Online · Live classes" on its own row (it doesn't fit as a third column) */
+.program-body .pmeta{grid-template-columns:auto auto;justify-content:start;column-gap:28px;row-gap:10px}
+.program-body .pmeta>div:nth-child(3){grid-column:1/-1}

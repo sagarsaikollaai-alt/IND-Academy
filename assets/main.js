@@ -41,12 +41,14 @@
 
   /* ---------- Fill values from config ---------- */
   var year = S.year || 2026;
+  // v23: show dates as "17 December" (config and the countdown keep "December 17")
+  var dm = function (s) { var m = String(s || "").trim().match(/^([A-Za-z]+)\s+(\d{1,2})$/); return m ? m[2] + " " + m[1] : s; };
   var vals = {
     regFee: inr(S.registrationFee),
     fee: S.courseFee ? inr(S.courseFee) : undefined,
     balance: S.courseFee ? inr(S.courseFee - S.registrationFee) : undefined,
-    batchStart: S.batchStart || undefined,
-    batchStartFull: S.batchStart ? S.batchStart + ", " + year : undefined,
+    batchStart: S.batchStart ? dm(S.batchStart) : undefined,
+    batchStartFull: S.batchStart ? dm(S.batchStart) + " " + year : undefined,
     balanceDueBy: S.balanceDueBy || undefined,
     balanceDueFull: S.balanceDueBy ? S.balanceDueBy + ", " + year : undefined,
     seats: S.seats || undefined,
@@ -74,13 +76,13 @@
   var courseCfg = function (key) { return key === "digital-marketing" ? BASE : (BASE.courses || {})[key]; };
   $$("[data-cbatch]").forEach(function (el) {
     var c = courseCfg(el.getAttribute("data-cbatch"));
-    if (c && c.batchStart) { el.textContent = "Batch starts " + c.batchStart; el.classList.add("on"); }
+    if (c && c.batchStart) { el.textContent = "Founding intake: " + dm(c.batchStart); el.classList.add("on"); }
   });
   // Site-wide announcement: always the Digital Marketing (top-level) batch, on every page.
-  $$("[data-base-v]").forEach(function (el) { var v = BASE[el.getAttribute("data-base-v")]; if (v) el.textContent = v; });
+  $$("[data-base-v]").forEach(function (el) { var k = el.getAttribute("data-base-v"), v = BASE[k]; if (v) el.textContent = k === "batchStart" ? dm(v) : v; });
   $$("[data-cbatch-date]").forEach(function (el) {
     var c = courseCfg(el.getAttribute("data-cbatch-date"));
-    if (c && c.batchStart) el.textContent = c.batchStart;
+    if (c && c.batchStart) el.textContent = dm(c.batchStart);
   });
   $$("[data-cfee]").forEach(function (el) {
     var c = courseCfg(el.getAttribute("data-cfee"));
@@ -126,7 +128,7 @@
   /* ---------- WhatsApp chat links ---------- */
   var waText = encodeURIComponent(
     page === "courses" ? "Hi IND Academy, I'd like to know more about your courses." :
-    C && !open ? "Hi IND Academy, please share the fee and next batch date for the " + courseName + " course." :
+    C && !open ? "Hi IND Academy, please share the fee and intake date for the " + courseName + " program." :
     "Hi IND Academy, I have a question about the " + courseName + " course.");
   $$("[data-wa]").forEach(function (a) {
     if (isPlaceholder(S.whatsapp)) { (a.closest("[data-wa-wrap]") || a).hidden = true; return; }
@@ -236,6 +238,9 @@
     canva:         { n: "Canva", s: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/canva.svg" },
     copilot:       { n: "GitHub Copilot", s: SIC + "githubcopilot" },
     cursor:        { n: "Cursor", s: SIC + "cursor" },
+    node:          { n: "Node.js", s: dvi("nodejs") },
+    express:       { n: "Express", s: DVI + "express/express-original.svg" },
+    mongodb:       { n: "MongoDB", s: dvi("mongodb") },
     // AI video generation (no public logo files: clean name tiles)
     veo:           { n: "Google Veo", w: "Google Veo" },
     runway:        { n: "Runway", w: "Runway" },
@@ -251,7 +256,7 @@
   var COURSE_TOOLS = {
     // AI tools near the front so they show in the hero and on the home cards (v22)
     "digital-marketing":    ["meta", "instagram", "chatgpt", "googleads", "claude", "facebook", "youtube", "analytics", "linkedin", "google", "searchconsole", "gemini", "perplexity", "canva", "higgsfield"],
-    "software-development": ["python", "react", "chatgpt", "claude", "java", "csharp", "js", "sql", "aspnet", "html", "css", "github", "vscode", "git", "copilot", "cursor", "gemini"],
+    "software-development": ["python", "react", "chatgpt", "claude", "java", "node", "js", "mongodb", "express", "sql", "html", "css", "github", "vscode", "git", "copilot", "cursor", "gemini"],
     // (wide name tiles from the 5th on, so in the hero they sit under the mock screen instead of the clipped right edge;
     // the home card shows the first 6)
     "video-editing":        ["premiere", "youtube", "instagram", "elevenlabs", "higgsfield", "flow", "chatgpt", "claude", "veo", "runway", "kling", "sora", "pika", "luma", "hailuo", "heygen", "midjourney", "capcut"]
@@ -576,7 +581,7 @@
   };
   // No payment link yet → Register opens WhatsApp with a ready registration message.
   var regWa = !canPay && !isPlaceholder(S.whatsapp) ? "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(
-    "Hi IND Academy, I want to register for the " + courseName + " program" + (S.batchStart ? " (" + S.batchStart + " batch)" : "") + ".") : "";
+    "Hi IND Academy, I want to register for the " + courseName + " program" + (S.batchStart ? " (founding intake, " + dm(S.batchStart) + ")" : "") + ".") : "";
   $$("[data-book]").forEach(function (b) {
     b.addEventListener("click", function (e) {
       e.preventDefault();
@@ -683,9 +688,9 @@
   var finder = $("[data-finder]");
   if (finder) {
     var PROG = {
-      dm: { key: "", name: "AI Growth Marketing", url: "digital-marketing.html", open: ["student", "fresher", "pro", "owner"] },
-      sd: { key: "software-development", name: "Product Deployment Engineer", url: "software-development.html", open: ["student", "fresher"] },
-      ve: { key: "video-editing", name: "Motion Systems Designer", url: "video-editing.html", open: ["student", "fresher"] }
+      dm: { key: "", name: "AI Growth Marketing", url: "digital-marketing.html", open: ["student", "fresher", "pro"] },
+      sd: { key: "software-development", name: "Product Deployment Engineer", url: "software-development.html", open: ["student", "fresher", "pro"] },
+      ve: { key: "video-editing", name: "Motion Systems Designer", url: "video-editing.html", open: ["student", "fresher", "pro"] }
     };
     var WHY = {
       dm: { job: "Companies of every size need people who can run Meta and Google Ads, SEO and social media. You'll run real campaigns from week one.",
@@ -711,10 +716,11 @@
           if (i + 1 < qs.length) { show(i + 1); var nb = $("button", qs[i + 1]); if (nb) nb.focus(); return; }
           var p = PROG[ans.interest], cfg = p.key && BASE.courses ? BASE.courses[p.key] || {} : BASE;
           var why = WHY[ans.interest][ans.goal];
-          if (p.open.indexOf(ans.stage) < 0) why += " This batch is planned for students and freshers, so talk to us first and we'll tell you honestly if it fits you.";
+          if (p.open.indexOf(ans.stage) < 0) why += " This program is planned for students, freshers and job switchers, so talk to us first and we'll tell you honestly if it fits you.";
           $("[data-fr-name]", res).textContent = p.name;
           $("[data-fr-why]", res).textContent = why;
-          $("[data-fr-batch]", res).textContent = cfg.batchStart || "Not started yet";
+          $("[data-fr-batch]", res).textContent = cfg.batchStart ? dm(cfg.batchStart) : "Applications open: January";
+          var frDur = $("[data-fr-dur]", res); if (frDur) frDur.textContent = cfg.courseDuration || BASE.courseDuration || "";
           var frFee = $("[data-fr-fee]", res); if (frFee) frFee.textContent = cfg.courseFee ? inr(cfg.courseFee) : "Ask us";   // v18: no fee on the page
           $("[data-fr-link]", res).href = p.url;
           $("[data-fr-cb]", res).setAttribute("data-course", p.name);
@@ -926,7 +932,7 @@
       var isBase = S === BASE || S.batchStart === (BASE || S).batchStart;
       // the seat count belongs to the Digital Marketing batch: never print it on another course's page
       if (isBase) $$("[data-seats-line]").forEach(function (el) {
-        el.innerHTML = "Only <b>" + seatsLeft + "</b> " + word + " left for " + ((BASE || S).batchStart || "the next batch");
+        el.innerHTML = "Only <b>" + seatsLeft + "</b> " + word + " left for " + ((BASE || S).batchStart ? dm((BASE || S).batchStart) : "the founding intake");
       });
       $$('.announce [data-base-v="seats"]' + (isBase ? ', [data-v="seats"]' : "")).forEach(function (el) {
         el.textContent = seatsLeft;
@@ -1188,7 +1194,7 @@
     var C = BASE || S, wa = String(C.whatsapp || "").replace(/\D/g, ""), tels = [C.phone, C.phone2].filter(function (p) { return p && String(p).trim(); });
     var telHref = function (p) { return "tel:" + String(p).replace(/[^\d+]/g, ""); };
     var waHref = function (course) {
-      var t = course ? "Hi IND Academy, I'm interested in the " + course + " program. Can you tell me more about the next batch, fees and timings?"
+      var t = course ? "Hi IND Academy, I'm interested in the " + course + " program. Can you tell me more about the next intake, fees and timings?"
                      : "Hi IND Academy, I'd like free counselling to choose the right program for me.";
       return "https://wa.me/" + wa + "?text=" + encodeURIComponent(t);
     };
@@ -1224,10 +1230,10 @@
     var openCt = function (course, from, notYet) {
       last = from;
       var w = $("[data-ct-wa]", m);
-      if (w) w.href = notYet ? "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hi IND Academy, please tell me when the next " + course + " batch starts. I'd like to join.") : waHref(course);
-      $("#ctTitle", m).textContent = notYet ? "Batch not started yet" : "Talk to a Counsellor";
+      if (w) w.href = notYet ? "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hi IND Academy, I'd like to join the waitlist for the " + course + " program (January intake).") : waHref(course);
+      $("#ctTitle", m).textContent = notYet ? "Join the Waitlist" : "Talk to a Counsellor";
       $("[data-ct-sub]", m).innerHTML = notYet
-        ? "The " + course + " batch hasn't started yet, so registrations aren't open. Call or WhatsApp us on <b>" + (tels[0] || "") + "</b> and we'll tell you when the batch starts."
+        ? "Applications for " + course + " are open for the January intake. Call or WhatsApp us on <b>" + (tels[0] || "") + "</b>, or request a callback, and we'll hold your place."
         : course ? "Questions about " + course + "? Reach us directly, whichever is easier for you."
                  : "Not sure which program fits you? Reach us directly, whichever is easier for you.";
       // the callback form starts closed and empty each time; it carries the course of the button that opened it
