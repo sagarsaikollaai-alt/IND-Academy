@@ -68,7 +68,7 @@ window.SITE = {
   // Limited-time offer (a ticking bar + a % off when paying in full). OFF: there is no discount,
   // the fee is ₹14,999 (user, 2026-12-08). To run one later: percent: 10, endsAt: "...", endsLabel: "...".
   offer: { percent: 0 },
-  // (The fee, dates and links above are for AI + Digital Marketing, the page digital-marketing.html.)
+  // (The fee, dates and links above are for AI Growth Marketing, the page digital-marketing.html.)
 
   // --- Paying the balance (register.html and the thank-you page) -------------------------
   // After the ₹999 booking, the balance is paid in full, or with
@@ -99,7 +99,7 @@ window.SITE = {
   // to thank-you.html?c=software-development  (or ?c=video-editing).
   courses: {
     "software-development": {
-      name: "AI + Software Development",
+      name: "Product Deployment Engineer",
       demoVideo: { src: "", poster: "" },   // own preview video (MP4 in assets/); empty = "coming soon" card
       courseFee: 14999,
       regularFee: 24999,          // next batch fee (launch price above is for this batch only)
@@ -113,7 +113,7 @@ window.SITE = {
       whatsappGroup: ""          // this batch's WhatsApp group invite link
     },
     "video-editing": {
-      name: "AI + Video Editing",
+      name: "Motion Systems Designer",
       demoVideo: { src: "", poster: "" },   // own preview video (MP4 in assets/); empty = "coming soon" card
       courseFee: 14999,
       regularFee: 24999,          // next batch fee (launch price above is for this batch only)

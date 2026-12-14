@@ -23,7 +23,7 @@
     var c = key !== "digital-marketing" && BASE.courses ? BASE.courses[key] : null, o = {}, k;
     for (k in BASE) o[k] = BASE[k];
     if (c) for (k in c) o[k] = c[k];
-    if (!c) o.name = "AI + Digital Marketing";
+    if (!c) o.name = "AI Growth Marketing";
     return o;
   };
   var isOpen = function (c) { return !!(c.batchStart && c.courseFee && c.onlineBooking !== false); };
@@ -119,7 +119,7 @@
     $$("[data-if-nojoingroup]").forEach(function (el) { el.hidden = !!group; });
     $$("[data-join-group]").forEach(function (a) { if (group) a.href = group; else a.hidden = true; });
     var help = isPlaceholder(BASE.whatsapp) ? "" : "https://wa.me/" + BASE.whatsapp + "?text=" + encodeURIComponent(
-      "Hi IND Academy, I registered for the " + C.name + " course" + (C.batchStart ? " (" + C.batchStart + " batch)" : "") +
+      "Hi IND Academy, I registered for the " + C.name + " program" + (C.batchStart ? " (" + C.batchStart + " batch)" : "") +
       " on the website but couldn't join the WhatsApp group.\nName: " + who.name + "\nMobile: " + who.mobile);
     $$("[data-join-help]").forEach(function (a) { if (help) a.href = help; else a.closest("p").hidden = true; });
     if (box) { box.setAttribute("tabindex", "-1"); box.scrollIntoView({ block: "center", behavior: "smooth" }); box.focus({ preventScroll: true }); }

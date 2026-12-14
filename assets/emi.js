@@ -26,8 +26,8 @@
   for (k in BASE) S[k] = BASE[k];
   if (C) for (k in C) S[k] = C[k];
   var E = S.emi || {};
-  var courseName = C ? C.name : "AI + Digital Marketing";
-  if (C && C.name) document.title = document.title.replace("AI + Digital Marketing", C.name);
+  var courseName = C ? C.name : "AI Growth Marketing";
+  if (C && C.name) document.title = document.title.replace("AI Growth Marketing", C.name);
   // register.html?c=…: "Talk to a Counsellor" asks about this course; the Programs menu marks it.
   if (body.getAttribute("data-page") === "register") {
     $$("[data-callback-open]").forEach(function (b) { b.setAttribute("data-callback-open", courseName); });
@@ -37,7 +37,7 @@
   /* Fees */
   var fee = +S.courseFee || 0, reg = +S.registrationFee || 0;
   var OF = BASE.offer || {}, pct = +OF.percent || 0, end = OF.endsAt ? Date.parse(OF.endsAt) : NaN;
-  // The 10% offer is for AI + Digital Marketing only (user, Dec 2026); never on ?c= course pages.
+  // The 10% offer is for AI Growth Marketing only (user, Dec 2026); never on ?c= course pages.
   var offerOn = !!(!C && fee && pct > 0 && pct < 100 && end > Date.now());
   var emiBalance = Math.max(fee - reg, 0);                                               // ₹14,000
   var fullBalance = offerOn ? Math.round(emiBalance * (100 - pct) / 100) : emiBalance;    // ₹12,600
@@ -76,14 +76,14 @@
   if (!S.seats) show("[data-seats-wrap]", false);           // course with no seat count yet: no "Only  seats" line
 
   /* Only courses with a batch date (and onlineBooking not false) take registrations. Right now that's
-     AI + Digital Marketing only (user, 2026-12-08); the others show "Batch not started yet" + call/WhatsApp. */
+     AI Growth Marketing only (user, 2026-12-08); the others show "Batch not started yet" + call/WhatsApp. */
   var bookingOpen = !!(S.batchStart && fee && (!C || C.onlineBooking !== false));
   show("[data-if-booking]", bookingOpen);
   show("[data-if-notyet]", !bookingOpen);
   // Call / WhatsApp buttons (register.html takes no online payment): reserve a seat (open batch) or ask about the next one.
   var ph = String(BASE.phone || "").replace(/[^\d+]/g, "");
   var contactMsg = bookingOpen
-    ? "Hi IND Academy, I want to reserve a seat in the " + courseName + " course" + (S.batchStart ? " (" + S.batchStart + " batch)" : "") + "."
+    ? "Hi IND Academy, I want to reserve a seat in the " + courseName + " program" + (S.batchStart ? " (" + S.batchStart + " batch)" : "") + "."
     : "Hi IND Academy, please tell me when the next " + courseName + " batch starts.";
   $$("[data-contact-call]").forEach(function (a) { if (ph) { a.href = "tel:" + ph; a.textContent = "Call " + BASE.phone; } });
   $$("[data-contact-wa]").forEach(function (a) {
@@ -136,7 +136,7 @@
 
   /* "If you weren't redirected, contact the team": WhatsApp to the team, with the details they typed in the form */
   var who = {}; try { who = JSON.parse(sessionStorage.getItem("ind_reg") || "{}") || {}; } catch (x) {}
-  var teamMsg = "Hi IND Academy, I paid " + inr(reg) + " for the " + courseName + " course" +
+  var teamMsg = "Hi IND Academy, I paid " + inr(reg) + " for the " + courseName + " program" +
     (S.batchStart ? " (" + S.batchStart + " batch)" : "") + " but wasn't added to the WhatsApp group." +
     (who.name ? "\nName: " + who.name : "") + (who.mobile ? "\nMobile: " + who.mobile : "") +
     (paid && paid.paymentId ? "\nPayment ID: " + paid.paymentId : "");

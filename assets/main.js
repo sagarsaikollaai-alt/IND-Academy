@@ -6,14 +6,14 @@
   var isPlaceholder = function (v) { return !v || /PASTE|XXXX/i.test(String(v)); };
 
   /* ---------- Which course is this page for? ----------
-     digital-marketing.html = AI + Digital Marketing (top-level settings).
+     digital-marketing.html = AI Growth Marketing (top-level settings).
      Other course pages set <body data-course="...">; the thank-you page uses ?c=... */
   var page = document.body.getAttribute("data-page") || "";
   var cParam = page === "thanks" ? location.search.match(/[?&]c=([\w-]+)/) : null;
   var courseKey = document.body.getAttribute("data-course") || (cParam ? cParam[1] : "");
   var C = courseKey && S.courses ? S.courses[courseKey] : null;
   if (C) { var merged = {}; for (var k1 in S) merged[k1] = S[k1]; for (var k2 in C) merged[k2] = C[k2]; S = merged; }
-  var courseName = C ? C.name : "AI + Digital Marketing";
+  var courseName = C ? C.name : "AI Growth Marketing";
   // "open" = fee and batch date are known, so the fee card and Register buttons show.
   // Until the course has a payment link, Register opens WhatsApp instead of the payment form.
   // v16: a course with a fee but no batch date is "not started yet": details and fee show, but its Register buttons
@@ -230,14 +230,34 @@
     premiere:      { n: "Adobe Premiere Pro", s: dvi("premierepro") },
     higgsfield:    { n: "Higgsfield", w: "Higgsfield" },
     flow:          { n: "Google Flow", w: "Google Flow" },
-    elevenlabs:    { n: "ElevenLabs", s: SIC + "elevenlabs" }
+    elevenlabs:    { n: "ElevenLabs", s: SIC + "elevenlabs" },
+    gemini:        { n: "Gemini", s: SIC + "googlegemini" },
+    perplexity:    { n: "Perplexity", s: SIC + "perplexity" },
+    canva:         { n: "Canva", s: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/canva.svg" },
+    copilot:       { n: "GitHub Copilot", s: SIC + "githubcopilot" },
+    cursor:        { n: "Cursor", s: SIC + "cursor" },
+    // AI video generation (no public logo files: clean name tiles)
+    veo:           { n: "Google Veo", w: "Google Veo" },
+    runway:        { n: "Runway", w: "Runway" },
+    kling:         { n: "Kling AI", w: "Kling AI" },
+    sora:          { n: "Sora", w: "Sora" },
+    pika:          { n: "Pika", w: "Pika" },
+    luma:          { n: "Luma Dream Machine", w: "Luma" },
+    hailuo:        { n: "Hailuo AI", w: "Hailuo" },
+    heygen:        { n: "HeyGen", w: "HeyGen" },
+    midjourney:    { n: "Midjourney", w: "Midjourney" },
+    capcut:        { n: "CapCut", w: "CapCut" }
   };
   var COURSE_TOOLS = {
-    "digital-marketing":    ["meta", "instagram", "googleads", "facebook", "youtube", "analytics", "linkedin", "google", "searchconsole", "chatgpt"],
-    "software-development": ["python", "react", "java", "csharp", "js", "sql", "aspnet", "html", "css", "github", "vscode", "git", "chatgpt", "claude"],
-    // (wide name tiles last, so in the hero they sit under the mock screen instead of the clipped right edge)
-    "video-editing":        ["premiere", "youtube", "instagram", "elevenlabs", "higgsfield", "flow"]
+    // AI tools near the front so they show in the hero and on the home cards (v22)
+    "digital-marketing":    ["meta", "instagram", "chatgpt", "googleads", "claude", "facebook", "youtube", "analytics", "linkedin", "google", "searchconsole", "gemini", "perplexity", "canva", "higgsfield"],
+    "software-development": ["python", "react", "chatgpt", "claude", "java", "csharp", "js", "sql", "aspnet", "html", "css", "github", "vscode", "git", "copilot", "cursor", "gemini"],
+    // (wide name tiles from the 5th on, so in the hero they sit under the mock screen instead of the clipped right edge;
+    // the home card shows the first 6)
+    "video-editing":        ["premiere", "youtube", "instagram", "elevenlabs", "higgsfield", "flow", "chatgpt", "claude", "veo", "runway", "kling", "sora", "pika", "luma", "hailuo", "heygen", "midjourney", "capcut"]
   };
+  var WORD_STYLED = { higgsfield: 1, flow: 1 };
+  var plainWord = function (k) { return !!(TOOLS[k] && TOOLS[k].w && !WORD_STYLED[k]); };
   var toolByName = {};
   Object.keys(TOOLS).forEach(function (k) { toolByName[TOOLS[k].n.toLowerCase()] = k; });
   // A logo tile. Brands without a public logo file get a clean name tile; a logo that
@@ -283,8 +303,9 @@
     var tmList = []; while (tmList.length < 14) tmList = tmList.concat(keys);
     tmList.concat(tmList).forEach(function (k) {
       var chip = document.createElement("span"); chip.className = "tm-chip";
-      var t = toolEl(k); if (!t) return;
-      chip.appendChild(t); chip.appendChild(document.createTextNode(TOOLS[k].n));
+      if (!TOOLS[k]) return;
+      if (!plainWord(k)) { var t = toolEl(k); if (!t) return; chip.appendChild(t); }
+      chip.appendChild(document.createTextNode(TOOLS[k].n));
       tmTrack.appendChild(chip);
     });
     tmTrack.style.setProperty("--tm", (tmList.length * 3.2) + "s");
@@ -298,7 +319,7 @@
   $$("[data-all-tools]").forEach(function (box) {
     // interleave the three courses so the strip mixes marketing, code and video tools
     var all = [], seen = {}, lists = Object.keys(COURSE_TOOLS).map(function (k) { return COURSE_TOOLS[k]; });
-    for (var r = 0; r < 14; r++) lists.forEach(function (l) { var k = l[r]; if (k && !seen[k]) { seen[k] = 1; all.push(k); } });
+    for (var r = 0; r < 20; r++) lists.forEach(function (l) { var k = l[r]; if (k && !seen[k]) { seen[k] = 1; all.push(k); } });
     fillMarquee(box, all);
   });
   // Home hero: a few logos floating around the photo.
@@ -312,6 +333,7 @@
   // 3) "Tools" section: put the logo next to each tool name.
   $$(".tools li").forEach(function (li) {
     var k = toolByName[li.textContent.trim().toLowerCase()];
+    if (plainWord(k)) return;
     var t = k && toolEl(k); if (!t) return;
     li.classList.add("has-logo"); li.insertBefore(t, li.firstChild);
   });
@@ -554,7 +576,7 @@
   };
   // No payment link yet → Register opens WhatsApp with a ready registration message.
   var regWa = !canPay && !isPlaceholder(S.whatsapp) ? "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(
-    "Hi IND Academy, I want to register for the " + courseName + " course" + (S.batchStart ? " (" + S.batchStart + " batch)" : "") + ".") : "";
+    "Hi IND Academy, I want to register for the " + courseName + " program" + (S.batchStart ? " (" + S.batchStart + " batch)" : "") + ".") : "";
   $$("[data-book]").forEach(function (b) {
     b.addEventListener("click", function (e) {
       e.preventDefault();
@@ -661,9 +683,9 @@
   var finder = $("[data-finder]");
   if (finder) {
     var PROG = {
-      dm: { key: "", name: "AI + Digital Marketing", url: "digital-marketing.html", open: ["student", "fresher", "pro", "owner"] },
-      sd: { key: "software-development", name: "AI + Software Development", url: "software-development.html", open: ["student", "fresher"] },
-      ve: { key: "video-editing", name: "AI + Video Editing", url: "video-editing.html", open: ["student", "fresher"] }
+      dm: { key: "", name: "AI Growth Marketing", url: "digital-marketing.html", open: ["student", "fresher", "pro", "owner"] },
+      sd: { key: "software-development", name: "Product Deployment Engineer", url: "software-development.html", open: ["student", "fresher"] },
+      ve: { key: "video-editing", name: "Motion Systems Designer", url: "video-editing.html", open: ["student", "fresher"] }
     };
     var WHY = {
       dm: { job: "Companies of every size need people who can run Meta and Google Ads, SEO and social media. You'll run real campaigns from week one.",
@@ -808,7 +830,7 @@
     (function () {
       var OF = (BASE || S).offer || {}, pct = +OF.percent || 0, end = OF.endsAt ? Date.parse(OF.endsAt) : NaN;
       if (!(pct > 0 && pct < 100) || !(end > Date.now())) return;
-      // User (2026-12-08): the offer is ONLY for AI + Digital Marketing. Pages of the other courses
+      // User (2026-12-08): the offer is ONLY for AI Growth Marketing. Pages of the other courses
       // (their course page, register.html?c=…, thank-you.html?c=…) get no bar and no saving row.
       if (S !== BASE) return;
       var onDM = !!$("#fee .p-right") || /digital-marketing/.test(location.pathname);
@@ -829,7 +851,7 @@
         var bar = add(document.createElement("div"));
         bar.className += " wrap of-bar";
         bar.innerHTML = '<span class="of-tag">' + pct + '% off</span>' +
-          '<span class="of-long"><b>AI + Digital Marketing:</b> register by <b>' + label + '</b> and pay in full to <b>save ' + inr(baseFee - cut(baseFee)) + '</b> · ends in</span>' +
+          '<span class="of-long"><b>AI Growth Marketing:</b> register by <b>' + label + '</b> and pay in full to <b>save ' + inr(baseFee - cut(baseFee)) + '</b> · ends in</span>' +
           '<span class="of-short">Digital Mktg</span>' +
           '<span class="of-cd" role="timer" aria-label="Offer ends in"><b data-of="d">00</b><i>d</i><b data-of="h">00</b><i>h</i><b data-of="m">00</b><i>m</i><b data-of="s">00</b><i>s</i></span>' +
           '<a class="of-go" href="' + go + '"' + (onReg ? "" : ' target="_blank" rel="noopener"') + '>Register <span aria-hidden="true">→</span></a>';

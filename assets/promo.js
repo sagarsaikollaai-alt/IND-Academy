@@ -4,7 +4,7 @@
    text stays sharp at any size. Music and sound effects are synthesised in the browser (Web Audio) and start only
    when the visitor taps "Sound on". No video or audio files to host.
    Every frame is a pure function of time t (seek(t)). Clock: 128 BPM, 4/4, 8 bars = 15 s, loops.
-   Course comes from <body data-course> or ?c=…; default AI + Digital Marketing. Facts = what the course pages say.
+   Course comes from <body data-course> or ?c=…; default AI Growth Marketing. Facts = what the course pages say.
    Old dark canvas version: .preview/promo/promo-v1-dark.js */
 (function () {
   "use strict";
@@ -15,15 +15,15 @@
 
   var COURSES = {
     "digital-marketing": {
-      pre: "AI +", name: "Digital Marketing", scene: "dm", open: true,
+      pre: "AI", name: "Growth Marketing", scene: "dm", open: true,
       learn: ["Meta Ads & Google Ads", "Digital Marketing Foundations", "AI & Performance Marketing"],
       win: "Ads Manager · New campaign", act: "Publish", toast: "Campaign published",
       prompt: "Write 3 ad headlines for my campaign",
-      ai: ["Ad copy with ChatGPT", "AI creatives", "AI reports"],
+      ai: ["ChatGPT & Claude", "AI creatives", "AI reports"],
       folio: ["Practice campaign", "Ad creatives", "Reports"]
     },
     "software-development": {
-      pre: "AI +", name: "Software Development", scene: "sd", open: false,
+      pre: "Product", name: "Deployment Engineer", scene: "sd", open: false,
       learn: ["Python · Java · SQL", "C# & ASP.NET · Front-end", "Git & GitHub"],
       win: "app.py", act: "Run", toast: "All tests passed",
       prompt: "Explain this error and fix it",
@@ -31,11 +31,11 @@
       folio: ["Practical projects", "GitHub portfolio", "Resume"]
     },
     "video-editing": {
-      pre: "AI +", name: "Video Editing", scene: "ve", open: false,
+      pre: "Motion", name: "Systems Designer", scene: "ve", open: false,
       learn: ["Adobe Premiere Pro", "Colour, audio & titles", "Reels, Shorts & YouTube"],
       win: "Premiere Pro · Reel edit", act: "Export", toast: "Reel exported · 9:16",
       prompt: "Add captions and cut the silences",
-      ai: ["AI captions", "AI video tools", "Faster edits"],
+      ai: ["AI video generation", "AI captions", "AI voiceovers"],
       folio: ["Reels", "YouTube edits", "Showreel"]
     }
   };
@@ -86,7 +86,7 @@
   box.className = "player promo";
   box.removeAttribute("tabindex");
   box.setAttribute("role", "img");
-  box.setAttribute("aria-label", "AI + " + C.name + " at IND Academy: a two-month course taught in Telugu. You learn " +
+  box.setAttribute("aria-label", C.pre + " " + C.name + " at IND Academy: a two-month program taught in Telugu. You learn " +
     C.learn.join(", ") + ", build real projects, work faster with AI, and finish with a portfolio. Support until you get the job. Classes in Ameerpet, Hyderabad.");
 
   /* course window contents */
@@ -139,7 +139,7 @@
     '<div class="pm-a pm-burst"></div>' +
     // hero
     '<div class="pm-a pm-h1"><span>Job-ready</span><span class="pm-blue">in 2 months</span></div>' +
-    '<div class="pm-a pm-card pm-folio"><div class="pm-f-h"><b>Your portfolio</b><span>' + esc("AI + " + C.name) + '</span></div><div class="pm-tiles">' +
+    '<div class="pm-a pm-card pm-folio"><div class="pm-f-h"><b>Your portfolio</b><span>' + esc(C.pre + " " + C.name) + '</span></div><div class="pm-tiles">' +
       C.folio.map(function (s, i) { return '<div class="pm-tile t' + i + '"><div class="pm-th"></div><b>' + esc(s) + '</b></div>'; }).join("") + '</div></div>' +
     // support
     '<div class="pm-a pm-sh">Support until<br><span class="pm-blue">you get the job</span></div>' +
