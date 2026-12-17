@@ -50,13 +50,13 @@ window.SITE = {
   heroImage: "",
 
   // --- Fee & dates -------------------------------------------------------
-  courseFee: 39999,              // AI Growth Marketing (user, 2026-12-17). Scholarship up to ₹14,999 from a free test (shown in digital-marketing.html #fee)
+  courseFee: 35999,              // AI Growth Marketing founding fee (user, 2026-12-17). Scholarship up to 50% from a free test (shown in digital-marketing.html #fee)
   registrationFee: 999,          // charged in the registration pop-up only (not shown anywhere else on the site)
   // Launch price: the course fee above is the launch price for THIS batch only, and the next batch
   // is charged regularFee. The site shows "₹14,999 ~~₹24,999~~ Launch offer, only for the <batch> batch"
   // until the batch starts, then hides it. Only keep this if the next batch really costs regularFee
   // (a "regular" price that is never charged is a misleading price claim). null = hide.
-  regularFee: null,              // no struck-off price for this course (user, 2026-12-17: transparent pricing)
+  regularFee: 49999,             // REAL fee from the next intake: struck off next to ₹35,999 in digital-marketing.html. Only keep while the next intake pays it.
   courseDuration: "12 weeks",      // AI Growth Marketing (v23); course pages say "It runs for 12 weeks"
   batchStart: "January",          // January intake (user, 2026-12-17). No exact day yet: add it as "January 12" to show the countdown.
   balanceDueBy: "",   // full fee due by this date ("Fee payment deadline")
