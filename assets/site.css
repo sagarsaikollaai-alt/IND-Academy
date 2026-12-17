@@ -1423,3 +1423,30 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
 .steps3.five{grid-template-columns:repeat(5,1fr)}
 @media (max-width:900px){.steps3.five{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.steps3.five{grid-template-columns:1fr}}
+
+/* Blog (2026-12-17) */
+.post-crumbs{font-size:14px;color:var(--muted);margin-bottom:14px}
+.post-crumbs a{color:var(--muted);text-decoration:none}
+.blog-post h1,.blog-home h1{font-size:clamp(30px,1.2rem + 2.4vw,46px);line-height:1.12;letter-spacing:-.02em}
+.post-meta{font-size:14px;color:var(--muted);margin:12px 0 28px}
+.blog-post .lead{font-size:clamp(17px,1rem + .3vw,19px);line-height:1.6;color:var(--ink)}
+.blog-post p,.blog-post li{font-size:16.5px;line-height:1.7}
+.blog-post h3{font-size:19px;margin:22px 0 8px}
+.blog-post ol{padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.blog-cta{margin:48px 0 8px;padding:28px 30px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#0f1838 0%,#1f2266 55%,#3b2a8f 100%)}
+.blog-cta h3{color:#fff;font-size:clamp(20px,1rem + .8vw,26px);margin:6px 0 10px}
+.blog-cta p{color:rgba(255,255,255,.85)}
+.blog-cta .post-tag{background:rgba(255,255,255,.14);color:#dce4ff}
+.blog-cta .btn-row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.blog-cta a.btn{text-decoration:none}
+.blog-cta .btn-line{color:#fff;border-color:rgba(255,255,255,.5);background:transparent}
+.post-tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-ink);background:#eaf0ff;border-radius:999px;padding:4px 12px}
+.post-list{display:grid;gap:16px;margin-top:20px}
+.post-card{display:block;text-decoration:none!important;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;transition:box-shadow .2s,transform .2s}
+.post-card:hover{box-shadow:0 14px 30px -18px rgba(15,24,56,.35);transform:translateY(-2px)}
+.post-card h2{font-size:clamp(19px,1rem + .5vw,23px);margin:12px 0 8px;padding:0;border:0;color:var(--ink)}
+.post-card p{color:var(--muted)!important;font-size:15px!important}
+.post-more{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--brand-ink)}
+.blog-cta a.btn-gold{color:#fff}
+.blog-post ul+p,.blog-post ol+p{margin-top:16px}
+.blog-post p+p{margin-top:12px}
