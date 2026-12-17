@@ -1223,7 +1223,7 @@
         '<button class="btn btn-gold" type="submit">Request a Callback</button>' +
         '<div class="cb-done" hidden><b>Thank you!</b><p>Our team will call you soon.</p></div>' +
       '</form>' +
-      '<p class="cbc-note">Free counselling in English or Telugu.</p></div>';
+      '<p class="cbc-note">Free counselling in Telugu or English.</p></div>';
     document.body.appendChild(m);
     var last = null;
     var close = function () { m.hidden = true; document.documentElement.classList.remove("ct-open"); if (last && last.focus) last.focus(); };

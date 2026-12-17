@@ -86,8 +86,8 @@
   box.className = "player promo";
   box.removeAttribute("tabindex");
   box.setAttribute("role", "img");
-  box.setAttribute("aria-label", C.pre + " " + C.name + " at IND Academy: a " + C.dur + " program, live online classes in English. You learn " +
-    C.learn.join(", ") + ", build real projects, work faster with AI, and finish with a portfolio. Support until you get the job. Open to learners across India.");
+  box.setAttribute("aria-label", C.pre + " " + C.name + " at IND Academy: a " + C.dur + " program, live online classes in Telugu. You learn " +
+    C.learn.join(", ") + ", build real projects, work faster with AI, and finish with a portfolio. Support until you get the job. Live online classes in Telugu.");
 
   /* course window contents */
   var sceneHTML = function () {
@@ -95,7 +95,7 @@
       '<div class="pm-dm">' +
         '<div class="pm-col">' +
           '<div class="pm-lab">Objective</div><div class="pm-seg"><span class="on">Leads</span><span>Traffic</span><span>Sales</span></div>' +
-          '<div class="pm-lab">Audience</div><div class="pm-field">India · 18–35 · English</div>' +
+          '<div class="pm-lab">Audience</div><div class="pm-field">AP &amp; Telangana · 18–35 · Telugu</div>' +
           '<div class="pm-lab">Placements</div><div class="pm-tg"><span class="pm-t" data-i="0"><i></i>Instagram</span><span class="pm-t" data-i="1"><i></i>Facebook</span><span class="pm-t" data-i="2"><i></i>Google</span></div>' +
           '<div class="pm-lab">Daily budget</div><div class="pm-slide"><b class="pm-fill"></b><i class="pm-knob"></i></div>' +
         '</div>' +
@@ -123,7 +123,7 @@
     '<div class="pm-a pm-eyebrow"><span class="pm-mk">' + LOGO + '</span>IND Academy<span class="pm-dot"></span>' + C.dur + ' · Online · Live</div>' +
     '<div class="pm-a pm-endlogo"><span class="pm-mk">' + LOGO + '</span><b>IND Academy</b></div>' +
     '<div class="pm-a pm-title"><span class="pm-pre">' + C.pre + '</span> ' + esc(C.name) + '</div>' +
-    '<div class="pm-a pm-sub">Taught in English<span class="pm-dot"></span>Live online, across India</div>' +
+    '<div class="pm-a pm-sub">Taught in Telugu<span class="pm-dot"></span>Live online</div>' +
     '<div class="pm-a pm-cta"><span>' + esc(CTA) + '</span></div>' +
     // learn
     '<div class="pm-a pm-lh">You\'ll<br>learn</div>' +
@@ -292,7 +292,7 @@
     [["kw", "def "], ["fn", "greet"], ["", "(name):"]],
     [["", "    "], ["kw", "return "], ["str", 'f"Hello, {name}!"']],
     [],
-    [["fn", "print"], ["", "(greet("], ["str", '"India"'], ["", "))"]]
+    [["fn", "print"], ["", "(greet("], ["str", '"Hyderabad"'], ["", "))"]]
   ];
   var codeLen = CODE.reduce(function (n, l) { return n + l.reduce(function (k, s) { return k + s[1].length; }, 0) + 1; }, 0);
   var codeHTML = function (n, caret) {
@@ -472,7 +472,7 @@
       var n = Math.round(codeLen * P(t, T.type[0], T.type[1] - T.type[0]));
       var typing = t < T.type[1] + .05;
       html(S.code, codeHTML(n, typing || Math.floor(t * 4) % 2 === 0));
-      var o = "Hello, India!", k2 = Math.round(o.length * P(t, T.result + .15, .4));
+      var o = "Hello, Hyderabad!", k2 = Math.round(o.length * P(t, T.result + .15, .4));
       html(S.out, esc(o.slice(0, k2)));
     } else {
       S.clips.forEach(function (el, i) {
