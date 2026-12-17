@@ -1,6 +1,6 @@
 # IND Academy blog: daily post rules
 
-One new AI-focused article a day, written for students, freshers and job switchers in Telangana and
+Three new AI-focused articles a day (one per field), written for students, freshers and job switchers in Telangana and
 Andhra Pradesh who are deciding on a career in **software development**, **digital marketing**
 or **video editing**. Classes are taught in Telugu; the website and blog are in English.
 
@@ -10,8 +10,9 @@ useful post today, write nothing and say why.
 
 ## What every post is about: AI first
 Every post is about AI in one of our three fields, and every post leads the reader to our course.
-Rotate the field each day so it differs from the most recent post's `tag`
-(Software development → Digital marketing → Video editing → …). Then pick the angle, in this order:
+Three posts go out every day, one per field: **morning = Software development, afternoon =
+Digital marketing, evening = Video editing**. Each scheduled run is told its field; if a run is
+not told, use the field that has no post for today yet. Then pick the angle, in this order:
 
 1. **AI news (first choice):** a new AI tool, feature or model update launched in the last
    7 days that matters for that field: coding (AI code editors and assistants, app builders),
@@ -47,8 +48,10 @@ list; say instead that the course teaches the skills behind it and is updated as
   projects; showreel.
 
 ## Steps
-1. Check `tools/blog/posts/`. If a file for today's date (Asia/Kolkata) already exists, stop.
-2. Pick today's field (rotation above).
+1. Check `tools/blog/posts/`. If a post for today's date (Asia/Kolkata) with this run's `tag`
+   already exists, stop.
+2. Read the titles of the last 30 posts in this field, so today's topic is clearly different
+   (never the same launch, tool or question twice).
 3. Search the web for AI launches and updates in that field from the last 7 days, and for what
    learners are asking right now. Choose ONE specific topic no existing post already covers
    (compare with every existing title and slug).
