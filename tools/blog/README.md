@@ -107,3 +107,18 @@ Course box pitches (adapt the first half to the topic):
 - Software: "Our 6-month software development course covers this live and in Telugu, and you finish with deployed projects on GitHub."
 - Marketing: "Our 12-week digital marketing course is taught live in Telugu, on real BrightLume client projects, with job support until you're hired."
 - Video: "Our 8-week video editing course covers this live and in Telugu, from Premiere Pro to AI video tools, and you finish with a showreel."
+
+## Posts from new IND Academy YouTube videos
+A separate scheduled run checks the channel every few hours.
+1. `python3 tools/blog/youtube_new.py` lists new full-length public videos with no post yet
+   (Shorts, unlisted videos and videos before the cutoff are skipped). If the list is empty, stop.
+2. Take the oldest one (one video per run). `python3 tools/blog/gemini_transcribe.py <id> /tmp/<id>.txt`
+   gets the Telugu transcript and English translation from Gemini. If it fails, publish nothing
+   and report the error (for example, a missing API key).
+3. Write the post from the transcript only: a clean English article that explains everything
+   the video says, in the video's order, with its own examples and advice. Add nothing the video
+   doesn't say (no new facts, numbers or claims), and leave out fees and dates the speaker mentions.
+   Set `"youtube"` to the video id and `"video_title"` to its YouTube title. Pick the `tag` and
+   `course` the video is mainly about. Use the same course section and course box as other posts.
+   The AI-first topic rules above do not apply to video posts; everything else does.
+4. Build, commit (`Blog (video): <title>`) and push as in the steps above.
