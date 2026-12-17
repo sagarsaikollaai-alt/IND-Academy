@@ -98,6 +98,8 @@ list; say instead that the course teaches the skills behind it and is updated as
  "sources": [{"name": "Page title", "url": "https://…"}]
 }
 ```
+Optional `"youtube": "<11-character video id>"` and `"video_title"` embed one of our own IND Academy
+YouTube videos above the article (only our own channel's videos).
 `body` may use only `p`, `h2`, `h3`, `ul`, `ol`, `li`, `b`, `i`, `a`. Start it with
 `<p class="lead">`. `sources` is optional but required whenever the post uses outside facts.
 

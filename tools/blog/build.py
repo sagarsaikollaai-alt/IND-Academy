@@ -7,6 +7,7 @@ Each post file: {date, slug, title, seo, desc, tag, course, cname, cpitch, read,
   course : "software-development.html" | "digital-marketing.html" | "video-editing.html"
   body   : HTML (p, h2, h3, ul, ol, li, b, a). No scripts, no images.
   sources: optional list of {"name": ..., "url": ...} for every figure or claim taken from elsewhere.
+  youtube: optional 11-character YouTube video id; embeds our video above the article (video_title optional).
 """
 import glob, html, json, os, re, sys, datetime
 
@@ -75,6 +76,14 @@ def build():
         same = [o for o in posts if o is not p and o['tag'] == p['tag']][:2]
         others = (same + [o for o in posts if o is not p and o not in same])[:3]
         apply = '/register.html' + ('' if p['course'] == 'digital-marketing.html' else '?c=' + p['course'][:-5])
+        vid = ''
+        if p.get('youtube'):
+            if not re.fullmatch(r'[A-Za-z0-9_-]{11}', p['youtube']): sys.exit('%s: bad youtube id' % p['slug'])
+            vt = html.escape(p.get('video_title') or p['title'])
+            vid = ('\n    <div class="post-video"><iframe src="https://www.youtube-nocookie.com/embed/' + p['youtube'] +
+                   '" title="' + vt + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>\n'
+                   '    <p class="post-video-note">This article is based on our Telugu video: <a href="https://www.youtube.com/watch?v=' + p['youtube'] +
+                   '" target="_blank" rel="noopener">' + vt + '</a></p>\n')
         src = ''
         if p.get('sources'):
             src = '\n    <h2>Sources</h2>\n    <ul class="post-sources">' + ''.join(
@@ -83,7 +92,7 @@ def build():
                 '    <p class="post-crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>' + p['tag'] + '</span></p>\n'
                 '    <h1>' + p['title'] + '</h1>\n'
                 '    <p class="post-meta">By the IND Academy team · ' + nice(p['date']) + ' · ' + p['read'] + '</p>\n'
-                + p['body'] + src +
+                + vid + p['body'] + src +
                 '\n    <div class="blog-cta">\n      <p class="post-tag">' + p['tag'] + ' course in Hyderabad</p>\n'
                 '      <h3>Learn this with IND Academy: ' + p['cname'] + '</h3>\n      <p>' + p['cpitch'] + '</p>\n'
                 '      <div class="btn-row"><a class="btn btn-gold" href="/' + p['course'] + '">See the course</a><a class="btn btn-line" href="' + apply + '">Apply for a seat</a></div>\n    </div>\n'
