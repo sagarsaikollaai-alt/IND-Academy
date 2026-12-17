@@ -290,7 +290,7 @@
 
   // 1) Hero: the course's tools orbit the mock screen.
   var artEl = $(".hero.split .art");
-  if (myTools && artEl) {
+  if (S.heroOrbit && myTools && artEl) {   // off: calmer premium hero (user, 2026-12-17)
     var artWrap = document.createElement("div"); artWrap.className = "art-wrap";
     artEl.parentNode.insertBefore(artWrap, artEl); artWrap.appendChild(artEl);
     var ORBIT = [[72, -3], [101, 16], [102, 58], [93, 101], [58, 103], [22, 101], [-2, 60], [101, 86]];
@@ -317,7 +317,7 @@
     mq.appendChild(tmTrack);
   };
   var heroSec = $(".hero.split");
-  if (myTools && heroSec) {
+  if (S.heroToolStrip && myTools && heroSec) {   // off: tools are listed once, in the Tools section
     var mq = document.createElement("div"); mq.className = "tool-marquee"; mq.setAttribute("aria-hidden", "true");
     fillMarquee(mq, myTools); heroSec.insertAdjacentElement("afterend", mq);
   }
@@ -349,7 +349,7 @@
   var CARD_FOR = { "video-editing": [[17, 32, 1], [40, 24, 1.1], [63, 32, 1], [85, 26, .9], [30, 72, .85], [70, 72, .85]] };
   $$("[data-card-tools]").forEach(function (box) {
     var key = box.getAttribute("data-card-tools"), spots = CARD_FOR[key] || CARD;
-    (COURSE_TOOLS[key] || []).slice(0, spots.length).forEach(function (k, i) {
+    (COURSE_TOOLS[key] || []).slice(0, Math.min(spots.length, 5)).forEach(function (k, i) {
       var t = toolEl(k, "card-t"); if (!t) return;
       t.style.setProperty("--x", spots[i][0]); t.style.setProperty("--y", spots[i][1]); t.style.setProperty("--k", spots[i][2]);
       floatVars(t, i); box.appendChild(t);

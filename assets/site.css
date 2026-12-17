@@ -1415,3 +1415,11 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
 .pp-steps b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1d5bd8;color:#fff;font-size:13px}
 @media (max-width:900px){.pp-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.pp-steps{grid-template-columns:1fr}}
+
+/* Premium cleanup (user, 2026-12-17): hero promise + proof row, five admission steps */
+.hx-sub{max-width:640px;margin:14px auto 0;font-size:clamp(16px,.9rem + .35vw,19px);line-height:1.55;color:var(--muted,#5b6577);text-align:center}
+.hx-proof{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:18px auto 22px;padding:0;max-width:680px}
+.hx-proof li{font-size:14px;font-weight:700;color:var(--ink,#0f1838);background:#fff;border:1px solid var(--line,#e3e8f2);border-radius:999px;padding:7px 14px}
+.steps3.five{grid-template-columns:repeat(5,1fr)}
+@media (max-width:900px){.steps3.five{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps3.five{grid-template-columns:1fr}}
