@@ -1394,3 +1394,18 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
 /* v23b card facts: intake + duration on one row, "Online · Live classes" on its own row (it doesn't fit as a third column) */
 .program-body .pmeta{grid-template-columns:auto auto;justify-content:start;column-gap:28px;row-gap:10px}
 .program-body .pmeta>div:nth-child(3){grid-column:1/-1}
+
+/* Product Deployment Engineer: two payment plans under the fee box (user, 2026-12-17) */
+.payplans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.payplans .pp{background:#fff;border:1px solid var(--line,#e3e8f2);border-radius:20px;padding:22px 22px 18px}
+.payplans .pp-k{display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1d5bd8}
+.payplans .pp-k em{font-style:normal;margin-left:6px;padding:2px 8px;border-radius:99px;background:#fff3e0;color:#b45309;text-transform:none;letter-spacing:0}
+.payplans h3{font-size:30px;font-weight:900;letter-spacing:-.03em;margin:8px 0 6px}
+.payplans h3 small{font-size:14px;font-weight:600;color:var(--muted,#5b6577);letter-spacing:0}
+.payplans p{font-size:15px;line-height:1.55;color:var(--muted,#5b6577)}
+.payplans p b{color:inherit;font-weight:700}
+.pp-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.pp-list li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 12px;border-radius:10px;background:#f5f7fb}
+.pp-note{grid-column:1/-1;font-size:13.5px;line-height:1.55;color:var(--muted,#5b6577);text-align:center;margin:4px auto 0;max-width:720px}
+@media (max-width:760px){.payplans{grid-template-columns:1fr}}
+.payplans .pp-k em,.pfacts b{white-space:nowrap}

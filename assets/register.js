@@ -27,7 +27,8 @@
     return o;
   };
   // open = a start date (and online booking on), or no date yet but applications open (v24)
-  var isOpen = function (c) { return !!(c.courseFee && (c.batchStart ? c.onlineBooking !== false : c.applicationsOpen)); };
+  // A dated batch with online booking off but applications open (Product Deployment Engineer, user 2026-12-17) takes applications, not payments.
+  var isOpen = function (c) { return !!(c.courseFee && (c.batchStart ? (c.onlineBooking !== false || c.applicationsOpen) : c.applicationsOpen)); };
 
   /* Course picker: only courses with a running batch can be picked */
   var csel = $("[data-course-select]", f);

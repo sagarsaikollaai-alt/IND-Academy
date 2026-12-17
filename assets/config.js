@@ -102,16 +102,19 @@ window.SITE = {
       name: "Product Deployment Engineer",
       courseDuration: "6 months",
       demoVideo: { src: "", poster: "" },   // own preview video (MP4 in assets/); empty = "coming soon" card
-      courseFee: 14999,
-      regularFee: 24999,          // next batch fee (launch price above is for this batch only)
-      registrationFee: 999,
-      batchStart: "",                // not started yet: no date, no registration or payment. Set a date to open it.
-      balanceDueBy: "January 4",   // balance due one day before the batch
+      // Fee plan (user, 2026-12-17): founding batch ₹49,999; ₹79,999 is the REAL fee from the March batch on.
+      // Only keep regularFee while later batches really pay it. Scholarships (test-based, upfront plan only),
+      // the ₹2,000 seat booking and the pay-after-placement plan are written out in software-development.html (#fee).
+      courseFee: 49999,
+      regularFee: 79999,
+      registrationFee: 2000,         // seat booking. NOT charged online yet (onlineBooking: false): the payment server still charges ₹999.
+      batchStart: "January 18",
+      balanceDueBy: "January 10",    // admissions close
       year: 2027,                  // year of the batch start
-      seats: null,               // e.g. 15
-      onlineBooking: false,      // no ₹999 payments until this batch is announced
-      razorpayLink: "",          // ₹999 Payment Page for this course (no-API mode)
-      applicationsOpen: "January",   // no start date yet, but the application form is open (v24, user 2026-12-14)
+      seats: 25,
+      onlineBooking: false,      // applications + counselling call; the team collects the ₹2,000 booking until the server charges ₹2,000
+      razorpayLink: "",          // Payment Page for this course (no-API mode)
+      applicationsOpen: "January",
       whatsappGroup: "https://chat.whatsapp.com/BpPMSK656yY8FQ1dd7MoSL"   // Product Deployment Engineer group: the form opens it after submit
     },
     "video-editing": {

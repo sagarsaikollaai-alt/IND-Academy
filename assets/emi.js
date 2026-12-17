@@ -81,7 +81,7 @@
      AI Growth Marketing only (user, 2026-12-08); the others show "Batch not started yet" + call/WhatsApp. */
   // v24 (user, 2026-12-14): a program with no start date but applicationsOpen (Product Deployment Engineer,
   // Motion Systems Designer: "January") also gets the application form; submit opens its own WhatsApp group.
-  var bookingOpen = !!(fee && (S.batchStart ? (!C || C.onlineBooking !== false) : (C && C.applicationsOpen)));
+  var bookingOpen = !!(fee && (S.batchStart ? (!C || C.onlineBooking !== false || C.applicationsOpen) : (C && C.applicationsOpen)));
   show("[data-if-booking]", bookingOpen);
   show("[data-if-notyet]", !bookingOpen);
   // Call / WhatsApp buttons (register.html takes no online payment): reserve a seat (open batch) or ask about the next one.
