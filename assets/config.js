@@ -50,13 +50,13 @@ window.SITE = {
   heroImage: "",
 
   // --- Fee & dates -------------------------------------------------------
-  courseFee: 14999,              // one fee for everyone, no discount; can be paid in EMI (see emi)
+  courseFee: 39999,              // AI Growth Marketing (user, 2026-12-17). Scholarship up to ₹14,999 from a free test (shown in digital-marketing.html #fee)
   registrationFee: 999,          // charged in the registration pop-up only (not shown anywhere else on the site)
   // Launch price: the course fee above is the launch price for THIS batch only, and the next batch
   // is charged regularFee. The site shows "₹14,999 ~~₹24,999~~ Launch offer, only for the <batch> batch"
   // until the batch starts, then hides it. Only keep this if the next batch really costs regularFee
   // (a "regular" price that is never charged is a misleading price claim). null = hide.
-  regularFee: 24999,
+  regularFee: null,              // no struck-off price for this course (user, 2026-12-17: transparent pricing)
   courseDuration: "12 weeks",      // AI Growth Marketing (v23); course pages say "It runs for 12 weeks"
   batchStart: "January",          // January intake (user, 2026-12-17). No exact day yet: add it as "January 12" to show the countdown.
   balanceDueBy: "",   // full fee due by this date ("Fee payment deadline")
@@ -121,8 +121,8 @@ window.SITE = {
       name: "Motion Systems Designer",
       courseDuration: "8 weeks",
       demoVideo: { src: "", poster: "" },   // own preview video (MP4 in assets/); empty = "coming soon" card
-      courseFee: 14999,
-      regularFee: 24999,          // next batch fee (launch price above is for this batch only)
+      courseFee: 17999,          // Motion Systems Designer (user, 2026-12-17); no scholarship, no struck-off price
+      regularFee: null,
       registrationFee: 999,
       batchStart: "",                // not started yet: no date, no registration or payment. Set a date to open it.
       balanceDueBy: "January 4",
