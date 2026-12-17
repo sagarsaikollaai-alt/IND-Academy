@@ -10,6 +10,7 @@ The API key is NOT stored in this repository. Either:
    the cloud environment's settings, which the network adds to the request; or
  - an environment variable GEMINI_API_KEY.
 Optional: GEMINI_MODEL to choose the model; otherwise the newest available "flash" model.
+With no valid Gemini key it hands over to transcript_fetch.py (Supadata) automatically.
 """
 import json, os, sys, urllib.error, urllib.request
 
@@ -52,7 +53,10 @@ def main():
     except urllib.error.HTTPError as e:
         msg = e.read().decode()[:600]
         if e.code in (401, 403) or 'API_KEY_INVALID' in msg:
-            sys.exit('Gemini refused the request (%d): the API key is missing or invalid. Add it in the environment settings. %s' % (e.code, msg))
+            # No Gemini key: use the Supadata transcript service instead (the default since 2026-12-18).
+            print('No Gemini key; getting the transcript from Supadata instead.')
+            here = os.path.dirname(os.path.abspath(__file__))
+            os.execv(sys.executable, [sys.executable, os.path.join(here, 'transcript_fetch.py'), vid, out])
         sys.exit('Gemini error %d: %s' % (e.code, msg))
     parts = res.get('candidates', [{}])[0].get('content', {}).get('parts', [])
     text = ''.join(p.get('text', '') for p in parts).strip()
