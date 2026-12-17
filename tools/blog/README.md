@@ -1,6 +1,6 @@
 # IND Academy blog: daily post rules
 
-One new article a day, written for students, freshers and job switchers in Telangana and
+One new AI-focused article a day, written for students, freshers and job switchers in Telangana and
 Andhra Pradesh who are deciding on a career in **software development**, **digital marketing**
 or **video editing**. Classes are taught in Telugu; the website and blog are in English.
 
@@ -8,14 +8,50 @@ Quality matters more than quantity. Google demotes sites that publish thin or re
 AI-written pages, so a weak post hurts every page on the site. If you can't write a genuinely
 useful post today, write nothing and say why.
 
+## What every post is about: AI first
+Every post is about AI in one of our three fields, and every post leads the reader to our course.
+Rotate the field each day so it differs from the most recent post's `tag`
+(Software development → Digital marketing → Video editing → …). Then pick the angle, in this order:
+
+1. **AI news (first choice):** a new AI tool, feature or model update launched in the last
+   7 days that matters for that field: coding (AI code editors and assistants, app builders),
+   marketing (AI in Meta/Google Ads, AI content, SEO and analytics tools) or editing (AI video
+   generation, AI voice, captions, editing features in Premiere Pro, CapCut and similar).
+   Explain what launched, what it actually does, who it helps, how a beginner can try it, and
+   what it means for jobs in that field. Only report launches you confirmed on the maker's own
+   page or a reputable news source, listed in `sources`, with the real launch date.
+2. **AI how-to:** a practical guide to using AI for a real task in that field (for example
+   "How to write Meta ad copy with AI", "Debugging with an AI assistant", "Turning a long video
+   into Reels with AI").
+3. **AI and careers:** how AI is changing the work and the skills employers want in that field,
+   for learners in Hyderabad and the Telugu states.
+
+Every post must end its body with an `<h2>` section titled
+"How this connects to IND Academy's <course name>" that ties the topic to the course modules
+listed below, honestly. Never claim the course teaches a specific new tool unless it is in the
+list; say instead that the course teaches the skills behind it and is updated as new AI tools launch.
+
+### What each course covers (only claim these)
+- **Product Deployment Engineer (software development, 6 months):** Python; Java and OOP;
+  databases and SQL; front-end with HTML, CSS, JavaScript and React; the MERN stack (MongoDB,
+  Express, React, Node.js); Git and GitHub; VS Code workflow; coding with AI (ChatGPT, Claude,
+  GitHub Copilot, Cursor); practical projects; a GitHub portfolio; job support until hired.
+- **AI Growth Marketing (digital marketing, 12 weeks):** marketing fundamentals, social media
+  marketing, content strategy, SEO, audience research; AI tools for marketing (ChatGPT, Claude,
+  Gemini, Perplexity, Canva); Meta Ads; Google Ads; lead generation; campaign analysis; real
+  BrightLume client projects; portfolio, freelancing, client handling, resume and mock interviews.
+- **Motion Systems Designer (video editing, 8 weeks):** editing fundamentals; Adobe Premiere
+  Pro; audio; colour correction and grading; titles, captions and motion; Reels, Shorts and
+  YouTube formats; AI video tools (Higgsfield, Google Flow and Veo, Runway, Kling, Sora, Pika,
+  Luma, Hailuo, HeyGen, ElevenLabs) and AI for voiceovers, captions and faster edits; practical
+  projects; showreel.
+
 ## Steps
 1. Check `tools/blog/posts/`. If a file for today's date (Asia/Kolkata) already exists, stop.
-2. Pick the topic area: rotate so it differs from the most recent post's `tag`
-   (Software development → Digital marketing → Video editing → …).
-3. Research with web search what people are actually searching and asking right now in that
-   area (questions, new tools, how-to problems, careers and jobs in Hyderabad and the Telugu
-   states). Choose ONE specific question a real learner would type into Google, that no existing
-   post already answers (compare with every existing title and slug).
+2. Pick today's field (rotation above).
+3. Search the web for AI launches and updates in that field from the last 7 days, and for what
+   learners are asking right now. Choose ONE specific topic no existing post already covers
+   (compare with every existing title and slug).
 4. Write the post as `tools/blog/posts/YYYY-MM-DD-<slug>.json` (fields below).
 5. Run `python3 tools/blog/build.py`. Fix anything it rejects.
 6. Commit only the new post file and the files the build changed (`blog/`, `sitemap.xml`),
@@ -26,21 +62,21 @@ useful post today, write nothing and say why.
   clear `<h2>` sections, short paragraphs, and lists where they help.
 - Practical and specific: steps, examples, mistakes to avoid, what to do next.
 - Original. Never copy or closely rephrase another site.
-- **No invented facts.** No made-up statistics, salaries, placement numbers, student stories,
-  quotes, reviews or testimonials. Any number or claim taken from elsewhere must come from a
-  page you actually opened, listed in `sources` with its real URL. If you can't source it,
-  leave it out.
+- **No invented facts.** No made-up statistics, salaries, placement numbers, launch dates,
+  features, student stories, quotes, reviews or testimonials. Any fact about a tool launch, and
+  any number, must come from a page you actually opened, listed in `sources` with its real URL.
+  If you can't confirm it, leave it out.
 - Don't call IND Academy "best" or "#1", don't promise jobs (we give job support, not a
   guarantee), and don't name or criticise other institutes.
-- Mention tools by product name (ChatGPT, Claude, Premiere Pro, Google Ads…) but not AI model
-  version numbers.
+- Name tools and AI products as their makers do. In news posts you may name the exact model or
+  version that launched; elsewhere use the product name.
 - Don't state IND Academy fees, dates or seat numbers in the body; the course box at the end
   links to the course page, which has the current details.
-- Link once in the body to the matching course page (`/software-development.html`,
+- Link in the body to the matching course page (`/software-development.html`,
   `/digital-marketing.html` or `/video-editing.html`) and to one or two older posts
   (`/blog/<slug>.html`) where it genuinely helps.
-- Natural keywords only: use the reader's own words (e.g. "digital marketing course in
-  Hyderabad") where they fit. No keyword stuffing.
+- Natural keywords only: use the reader's own words (e.g. "AI tools for digital marketing",
+  "digital marketing course in Hyderabad") where they fit. No keyword stuffing.
 
 ## Post file fields
 ```json
