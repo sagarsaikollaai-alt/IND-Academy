@@ -1409,3 +1409,9 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
 .pp-note{grid-column:1/-1;font-size:13.5px;line-height:1.55;color:var(--muted,#5b6577);text-align:center;margin:4px auto 0;max-width:720px}
 @media (max-width:760px){.payplans{grid-template-columns:1fr}}
 .payplans .pp-k em,.pfacts b{white-space:nowrap}
+/* Product Deployment Engineer: admission steps above the payment plans */
+.pp-steps{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pp-steps li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line,#e3e8f2);font-size:14px;font-weight:600;line-height:1.3}
+.pp-steps b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1d5bd8;color:#fff;font-size:13px}
+@media (max-width:900px){.pp-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.pp-steps{grid-template-columns:1fr}}
