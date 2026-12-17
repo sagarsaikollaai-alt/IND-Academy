@@ -58,13 +58,13 @@ window.SITE = {
   // (a "regular" price that is never charged is a misleading price claim). null = hide.
   regularFee: 24999,
   courseDuration: "12 weeks",      // AI Growth Marketing (v23); course pages say "It runs for 12 weeks"
-  batchStart: "December 17",
-  balanceDueBy: "December 16",   // full fee due by this date ("Fee payment deadline")
-  year: 2026,
+  batchStart: "January",          // January intake (user, 2026-12-17). No exact day yet: add it as "January 12" to show the countdown.
+  balanceDueBy: "",   // full fee due by this date ("Fee payment deadline")
+  year: 2027,
   seats: 15,
   // Seats still open in the December 17 batch. Type the REAL number (e.g. 4) and the site shows
   // "Only 4 seats left" in the hero and the top bar. Update it as seats fill. null = show "15 seats per batch".
-  seatsLeft: 4,
+  seatsLeft: null,
   // Limited-time offer (a ticking bar + a % off when paying in full). OFF: there is no discount,
   // the fee is ₹14,999 (user, 2026-12-08). To run one later: percent: 10, endsAt: "...", endsLabel: "...".
   offer: { percent: 0 },
