@@ -112,9 +112,11 @@ Course box pitches (adapt the first half to the topic):
 A separate scheduled run checks the channel every few hours.
 1. `python3 tools/blog/youtube_new.py` lists new full-length public videos with no post yet
    (Shorts, unlisted videos and videos before the cutoff are skipped). If the list is empty, stop.
-2. Take the oldest one (one video per run). `python3 tools/blog/gemini_transcribe.py <id> /tmp/<id>.txt`
-   gets the Telugu transcript and English translation from Gemini. If it fails, publish nothing
-   and report the error (for example, a missing API key).
+2. Take the oldest one (one video per run). `python3 tools/blog/transcript_fetch.py <id> /tmp/<id>.txt`
+   gets the full transcript from Supadata (the video's captions, or an AI transcript when there are
+   none), usually in Telugu. Translate it faithfully to English yourself as you write. If it fails,
+   publish nothing and report the error (for example, a missing API key or no credits left).
+   (`gemini_transcribe.py` is an alternative if a Gemini key is ever added instead.)
 3. Write the post from the transcript only: a clean English article that explains everything
    the video says, in the video's order, with its own examples and advice. Add nothing the video
    doesn't say (no new facts, numbers or claims), and leave out fees and dates the speaker mentions.
