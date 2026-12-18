@@ -105,8 +105,9 @@ Course box pitches (adapt the first half to the topic):
 - Marketing: "Our 12-week digital marketing course is taught live in Telugu, on real BrightLume client projects, with job support until you're hired."
 
 ## Posts from new IND Academy YouTube videos
-A separate scheduled run checks the channel every few hours, using only the official YouTube
-Data API with the channel owner's Google sign-in (no third-party services or connectors).
+Video posts are made **manually**, when the owner asks for one (owner, 2026-12-18); there is no
+automatic video check. The steps below still apply when doing one by hand, using a transcript the
+owner provides or the official YouTube Data API if its sign-in is set up.
 **Only full-length (long) videos become posts. Never write a post from a YouTube Short**, even
 when someone shares a Short's link: Shorts are clips of the long videos. `youtube_captions.py`
 skips anything 3 minutes or shorter.
