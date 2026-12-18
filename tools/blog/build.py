@@ -56,9 +56,9 @@ def page(title, desc, canon, ld, main, ogtype='article'):
              '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n')
     return h + extra + tpl[HEAD_END:MAIN_S] + main + tpl[MAIN_E:]
 
-def card(p):
-    return ('<a class="post-card" href="/blog/' + p['slug'] + '.html"><span class="post-tag">' + p['tag'] + '</span><h2>' + p['title'] +
-            '</h2><p>' + p['desc'] + '</p><span class="post-more">Read article · ' + p['read'] + '</span></a>')
+def card(p, h='h2'):
+    return ('<a class="post-card" href="/blog/' + p['slug'] + '.html"><span class="post-tag">' + p['tag'] + '</span><' + h + '>' + p['title'] +
+            '</' + h + '><p>' + p['desc'] + '</p><span class="post-more">Read article · ' + p['read'] + '</span></a>')
 
 def build():
     posts = load()
@@ -112,6 +112,16 @@ def build():
     open(os.path.join(ROOT, 'blog/index.html'), 'w', encoding='utf-8').write(page(
         'Blog: Software Development, Digital Marketing and AI | IND Academy',
         'Practical guides on software development, digital marketing, AI and careers, from IND Academy in Hyderabad.', B + 'blog/', ld, main, 'website'))
+    # course pages: latest related posts between <!-- blog:start --> and <!-- blog:end -->
+    for cf, head in [('software-development.html', 'Guides for Future Developers'), ('digital-marketing.html', 'Guides for Future Marketers')]:
+        rel = [p for p in posts if p['course'] == cf][:3]
+        path = os.path.join(ROOT, cf); t = open(path, encoding='utf-8').read()
+        if '<!-- blog:start -->' not in t: continue
+        blk = '' if not rel else ('\n<section class="sec course-blog" id="blog">\n  <div class="wrap">\n    <div class="sec-head center" data-reveal><p class="eyebrow">From the blog</p><h2>' + head + '</h2></div>\n'
+               '    <div class="post-list" data-reveal>' + ''.join(card(p, 'h3') for p in rel) + '</div>\n'
+               '    <p class="course-blog-more"><a class="link" href="/blog/">Read all articles</a></p>\n  </div>\n</section>\n')
+        t = re.sub(r'<!-- blog:start -->.*?<!-- blog:end -->', lambda m: '<!-- blog:start -->' + blk + '<!-- blog:end -->', t, flags=re.S)
+        open(path, 'w', encoding='utf-8').write(t)
     # sitemap: fixed pages + blog
     today = max([p['date'] for p in posts] or ['2026-12-18'])
     rows = [('', '1.0', '2026-12-19'), ('software-development.html', '0.8', '2026-12-19'), ('digital-marketing.html', '0.8', '2026-12-19'),
