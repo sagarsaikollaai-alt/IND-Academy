@@ -114,8 +114,8 @@ def build():
         'Practical guides on software development, digital marketing, AI and careers, from IND Academy in Hyderabad.', B + 'blog/', ld, main, 'website'))
     # sitemap: fixed pages + blog
     today = max([p['date'] for p in posts] or ['2026-12-18'])
-    rows = [('', '1.0', '2026-12-17'), ('software-development.html', '0.8', '2026-12-17'), ('digital-marketing.html', '0.8', '2026-12-17'),
-            ('video-editing.html', '0.8', '2026-12-17'), ('register.html', '0.5', '2026-12-17'), ('policies.html', '0.3', '2026-12-17'), ('blog/', '0.6', today)]
+    rows = [('', '1.0', '2026-12-19'), ('software-development.html', '0.8', '2026-12-19'), ('digital-marketing.html', '0.8', '2026-12-19'),
+            ('video-editing.html', '0.8', '2026-12-19'), ('register.html', '0.5', '2026-12-19'), ('policies.html', '0.3', '2026-12-19'), ('blog/', '0.6', today)]
     rows += [('blog/' + p['slug'] + '.html', '0.6', p['date']) for p in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (B, u, d, pr) for u, pr, d in rows) + '</urlset>\n'
