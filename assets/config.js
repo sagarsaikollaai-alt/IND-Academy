@@ -104,7 +104,7 @@ window.SITE = {
       demoVideo: { src: "", poster: "" },   // own preview video (MP4 in assets/); empty = "coming soon" card
       // Fee plan (user, 2026-12-17): founding batch ₹49,999; ₹79,999 is the REAL fee from the next batch on (batch moved to 1 February, user 2026-12-19).
       // Only keep regularFee while later batches really pay it. Scholarships (test-based, upfront plan only),
-      // the ₹2,000 seat booking and the pay-after-placement plan are written out in software-development.html (#fee).
+      // the ₹2,000 seat booking and "EMI is also available" are written out in software-development.html (#fee). Pay-after-placement plan removed (user, 2026-12-19).
       courseFee: 49999,
       regularFee: 79999,
       registrationFee: 2000,         // seat booking. NOT charged online yet (onlineBooking: false): the payment server still charges ₹999.
