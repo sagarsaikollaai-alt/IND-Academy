@@ -109,20 +109,17 @@ Course box pitches (adapt the first half to the topic):
 - Video: "Our 8-week video editing course covers this live and in Telugu, from Premiere Pro to AI video tools, and you finish with a showreel."
 
 ## Posts from new IND Academy YouTube videos
-A separate scheduled run checks the channel every few hours.
-1. `python3 tools/blog/youtube_new.py` lists new full-length public videos with no post yet
-   (Shorts, unlisted videos and videos before the cutoff are skipped). If the list is empty, stop.
-2. Take the oldest one (one video per run). Get the transcript with the **Supadata connector**
-   (`supadata_transcript`, lang `te`, text true, mode `auto`) when the run has it; otherwise
-   `python3 tools/blog/transcript_fetch.py <id> /tmp/<id>.txt`
-   gets the full transcript from Supadata (the video's captions, or an AI transcript when there are
-   none), usually in Telugu. Translate it faithfully to English yourself as you write. If it fails,
-   publish nothing and report the error (for example, a missing API key or no credits left).
-   (`gemini_transcribe.py` is an alternative if a Gemini key is ever added instead.)
-3. Write the post from the transcript only: a clean English article that explains everything
-   the video says, in the video's order, with its own examples and advice. Add nothing the video
-   doesn't say (no new facts, numbers or claims), and leave out fees and dates the speaker mentions.
-   Set `"youtube"` to the video id and `"video_title"` to its YouTube title. Pick the `tag` and
-   `course` the video is mainly about. Use the same course section and course box as other posts.
-   The AI-first topic rules above do not apply to video posts; everything else does.
-4. Build, commit (`Blog (video): <title>`) and push as in the steps above.
+A separate scheduled run checks the channel every few hours, using only the official YouTube
+Data API with the channel owner's Google sign-in (no third-party services or connectors).
+1. `python3 tools/blog/youtube_captions.py` finds the oldest new full-length upload (public or
+   unlisted; Shorts, private videos and videos before the cutoff are skipped) and downloads its
+   YouTube captions, usually Telugu, to the `transcript_file` it prints. If it prints `[]`, stop.
+   If it fails (for example missing sign-in variables, or captions not generated yet), publish
+   nothing and report the error; the next run will try again.
+2. Write the post from that transcript only: a clean English article that explains everything
+   the video says, in the video's order, with its own examples, translating the Telugu faithfully.
+   Add nothing the video doesn't say (no new facts, numbers or claims), and leave out fees and
+   dates the speaker mentions. Set `"youtube"` to the video id and `"video_title"` to its title.
+   Pick the `tag` and `course` the video is mainly about. Use the same course section and course
+   box as other posts. The AI-first topic rules above do not apply to video posts; everything else does.
+3. Build, commit (`Blog (video): <title>`) and push as in the steps above.
