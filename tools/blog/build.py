@@ -3,8 +3,8 @@
 Run from anywhere:  python3 tools/blog/build.py
 It writes blog/index.html, blog/<slug>.html for every post, and rewrites sitemap.xml.
 Each post file: {date, slug, title, seo, desc, tag, course, cname, cpitch, read, body, sources?}
-  tag    : "Software development" | "Digital marketing" | "Video editing"
-  course : "software-development.html" | "digital-marketing.html" | "video-editing.html"
+  tag    : "Software development" | "Digital marketing" | "AI" | "Careers"
+  course : "software-development.html" | "digital-marketing.html"
   body   : HTML (p, h2, h3, ul, ol, li, b, a). No scripts, no images.
   sources: optional list of {"name": ..., "url": ...} for every figure or claim taken from elsewhere.
   youtube: optional 11-character YouTube video id; embeds our video above the article (video_title optional).
@@ -13,8 +13,8 @@ import glob, html, json, os, re, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 B = 'https://indacademy.in/'
-COURSES = {'software-development.html', 'digital-marketing.html', 'video-editing.html'}
-TAGS = {'Software development', 'Digital marketing', 'Video editing'}
+COURSES = {'software-development.html', 'digital-marketing.html'}           # no video editing posts (owner, 2026-12-18)
+TAGS = {'Software development', 'Digital marketing', 'AI', 'Careers'}
 REQ = ['date', 'slug', 'title', 'seo', 'desc', 'tag', 'course', 'cname', 'cpitch', 'read', 'body']
 
 def load():
@@ -29,6 +29,7 @@ def load():
         datetime.date.fromisoformat(p['date'])
         if p['course'] not in COURSES or p['tag'] not in TAGS: sys.exit('%s: bad course/tag' % f)
         if re.search(r'<\s*(script|iframe|img|style|form)', p['body'], re.I): sys.exit('%s: forbidden tag in body' % f)
+        if re.search(r'video[- ]editing|video-editing\.html|motion systems designer', p['body'] + p['title'], re.I): sys.exit('%s: the blog does not cover video editing' % f)
         words = len(re.sub(r'<[^>]+>', ' ', p['body']).split())
         if words < 500: sys.exit("%s: only %d words (minimum 500)" % (f, words))
         if len(p['desc']) > 160: sys.exit('%s: desc over 160 characters' % f)
@@ -102,13 +103,13 @@ def build():
           "publisher": {"@type": "Organization", "name": "IND Academy", "url": B},
           "blogPost": [{"@type": "BlogPosting", "headline": p['title'], "url": B + "blog/" + p['slug'] + ".html", "datePublished": p['date']} for p in posts[:50]]}
     main = ('<main class="page doc-page blog-home">\n  <div class="narrow">\n    <p class="post-crumbs"><a href="/">Home</a> / <span>Blog</span></p>\n'
-            '    <h1>IND Academy Blog</h1>\n    <p class="lead">Practical guides on software development, digital marketing and video editing careers, from the team that teaches them in Hyderabad.</p>\n'
+            '    <h1>IND Academy Blog</h1>\n    <p class="lead">Practical guides on software development, digital marketing, AI and careers, from the team that teaches them in Hyderabad.</p>\n'
             '    <div class="post-list">' + ''.join(card(p) for p in posts) + '</div>\n  </div>\n</main>')
     open(os.path.join(ROOT, 'blog/index.html'), 'w', encoding='utf-8').write(page(
-        'Blog: Software, Digital Marketing and Video Editing Careers | IND Academy',
-        'Practical guides on software development, digital marketing and video editing careers, from IND Academy in Hyderabad.', B + 'blog/', ld, main, 'website'))
+        'Blog: Software Development, Digital Marketing and AI | IND Academy',
+        'Practical guides on software development, digital marketing, AI and careers, from IND Academy in Hyderabad.', B + 'blog/', ld, main, 'website'))
     # sitemap: fixed pages + blog
-    today = max(p['date'] for p in posts)
+    today = max([p['date'] for p in posts] or ['2026-12-18'])
     rows = [('', '1.0', '2026-12-17'), ('software-development.html', '0.8', '2026-12-17'), ('digital-marketing.html', '0.8', '2026-12-17'),
             ('video-editing.html', '0.8', '2026-12-17'), ('register.html', '0.5', '2026-12-17'), ('policies.html', '0.3', '2026-12-17'), ('blog/', '0.6', today)]
     rows += [('blog/' + p['slug'] + '.html', '0.6', p['date']) for p in posts]
