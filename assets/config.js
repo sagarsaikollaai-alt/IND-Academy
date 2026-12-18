@@ -99,23 +99,23 @@ window.SITE = {
   // to thank-you.html?c=software-development  (or ?c=video-editing).
   courses: {
     "software-development": {
-      name: "Product Deployment Engineer",
+      name: "Full Stack AI Engineer",
       courseDuration: "6 months",
       demoVideo: { src: "", poster: "" },   // own preview video (MP4 in assets/); empty = "coming soon" card
-      // Fee plan (user, 2026-12-17): founding batch ₹49,999; ₹79,999 is the REAL fee from the March batch on.
+      // Fee plan (user, 2026-12-17): founding batch ₹49,999; ₹79,999 is the REAL fee from the next batch on (batch moved to 1 February, user 2026-12-19).
       // Only keep regularFee while later batches really pay it. Scholarships (test-based, upfront plan only),
       // the ₹2,000 seat booking and the pay-after-placement plan are written out in software-development.html (#fee).
       courseFee: 49999,
       regularFee: 79999,
       registrationFee: 2000,         // seat booking. NOT charged online yet (onlineBooking: false): the payment server still charges ₹999.
-      batchStart: "January 18",
-      balanceDueBy: "January 10",    // admissions close
+      batchStart: "February 1",
+      balanceDueBy: "January 27",    // admissions close (moved after Sankranti, user 2026-12-19)
       year: 2027,                  // year of the batch start
       seats: 25,
       onlineBooking: false,      // applications + counselling call; the team collects the ₹2,000 booking until the server charges ₹2,000
       razorpayLink: "",          // Payment Page for this course (no-API mode)
       applicationsOpen: "January",
-      whatsappGroup: "https://chat.whatsapp.com/BpPMSK656yY8FQ1dd7MoSL"   // Product Deployment Engineer group: the form opens it after submit
+      whatsappGroup: "https://chat.whatsapp.com/BpPMSK656yY8FQ1dd7MoSL"   // Full Stack AI Engineer group: the form opens it after submit
     },
     "video-editing": {
       name: "Motion Systems Designer",

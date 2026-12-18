@@ -23,8 +23,8 @@
       folio: ["Practice campaign", "Ad creatives", "Reports"]
     },
     "software-development": {
-      pre: "Product", name: "Deployment Engineer", dur: "6 months", scene: "sd", open: false,
-      learn: ["Python · Java · MERN", "Build & deploy full stack", "Git & GitHub"],
+      pre: "Full Stack", name: "AI Engineer", dur: "6 months", scene: "sd", open: false,
+      learn: ["Python · React · AI agents", "Build & deploy AI products", "Docker, CI/CD & cloud"],
       win: "app.py", act: "Run", toast: "All tests passed",
       prompt: "Explain this error and fix it",
       ai: ["Coding with AI", "ChatGPT", "Claude"],

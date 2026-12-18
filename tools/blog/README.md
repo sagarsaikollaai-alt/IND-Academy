@@ -29,16 +29,19 @@ Each scheduled run is told its field. Pick the angle in this order:
 
 Every post must end its body with an `<h2>` section titled
 "How this connects to IND Academy's <course name>" that ties the topic honestly to ONE course:
-Product Deployment Engineer (`software-development.html`) or AI Growth Marketing
+Full Stack AI Engineer (`software-development.html`) or AI Growth Marketing
 (`digital-marketing.html`). AI posts pick whichever fits better. Never claim the course teaches a
 specific new tool unless it is in the list below; say instead that the course teaches the skills
 behind it and is updated as new AI tools launch. Never link to or mention the video editing course.
 
 ### What each course covers (only claim these)
-- **Product Deployment Engineer (software development, 6 months):** Python; Java and OOP;
-  databases and SQL; front-end with HTML, CSS, JavaScript and React; the MERN stack (MongoDB,
-  Express, React, Node.js); Git and GitHub; VS Code workflow; coding with AI (ChatGPT, Claude,
-  GitHub Copilot, Cursor); practical projects; a GitHub portfolio; job support until hired.
+- **Full Stack AI Engineer (software development, 6 months; renamed from Full Stack AI Engineer
+  on 2026-12-19):** Python; Git, GitHub and Linux basics; HTML, CSS and JavaScript; React; back end
+  with FastAPI and REST APIs; databases and SQL; authentication and web security; testing; coding
+  with AI (ChatGPT, Claude, GitHub Copilot, Cursor); AI engineering with LLM APIs and RAG; AI agents
+  (LangGraph) and MCP; Docker, CI/CD with GitHub Actions and cloud deployment; real BrightLume client
+  projects; a GitHub portfolio; interview preparation; job support until hired. One stack (Python +
+  React): never say the course has Java or MERN tracks.
 - **AI Growth Marketing (digital marketing, 12 weeks):** marketing fundamentals, social media
   marketing, content strategy, SEO, audience research; AI tools for marketing (ChatGPT, Claude,
   Gemini, Perplexity, Canva); Meta Ads; Google Ads; lead generation; campaign analysis; real
@@ -88,7 +91,7 @@ behind it and is updated as new AI tools launch. Never link to or mention the vi
  "desc": "Google description, 160 characters or fewer",
  "tag": "Software development | Digital marketing | AI | Careers",
  "course": "software-development.html | digital-marketing.html",
- "cname": "Product Deployment Engineer | AI Growth Marketing",
+ "cname": "Full Stack AI Engineer | AI Growth Marketing",
  "cpitch": "One or two sentences linking this topic to the course (see below)",
  "read": "7 min read",
  "body": "<p class=\"lead\">…</p><h2>…</h2><p>…</p>",

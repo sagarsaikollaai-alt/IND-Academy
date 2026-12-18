@@ -241,6 +241,11 @@
     node:          { n: "Node.js", s: dvi("nodejs") },
     express:       { n: "Express", s: DVI + "express/express-original.svg" },
     mongodb:       { n: "MongoDB", s: dvi("mongodb") },
+    fastapi:       { n: "FastAPI", s: dvi("fastapi") },
+    docker:        { n: "Docker", s: dvi("docker") },
+    linux:         { n: "Linux", s: dvi("linux") },
+    ghactions:     { n: "GitHub Actions", s: dvi("githubactions") },
+    langgraph:     { n: "LangGraph", w: "LangGraph" },
     // AI video generation (no public logo files: clean name tiles)
     veo:           { n: "Google Veo", w: "Google Veo" },
     runway:        { n: "Runway", w: "Runway" },
@@ -256,7 +261,7 @@
   var COURSE_TOOLS = {
     // AI tools near the front so they show in the hero and on the home cards (v22)
     "digital-marketing":    ["meta", "instagram", "chatgpt", "googleads", "claude", "facebook", "youtube", "analytics", "linkedin", "google", "searchconsole", "gemini", "perplexity", "canva", "higgsfield"],
-    "software-development": ["python", "react", "chatgpt", "claude", "java", "node", "js", "mongodb", "express", "sql", "html", "css", "github", "vscode", "git", "copilot", "cursor", "gemini"],
+    "software-development": ["python", "react", "chatgpt", "claude", "docker", "fastapi", "js", "sql", "html", "css", "github", "ghactions", "vscode", "git", "linux", "copilot", "cursor", "gemini", "langgraph"],
     // (wide name tiles from the 5th on, so in the hero they sit under the mock screen instead of the clipped right edge;
     // the home card shows the first 6)
     "video-editing":        ["premiere", "youtube", "instagram", "elevenlabs", "higgsfield", "flow", "chatgpt", "claude", "veo", "runway", "kling", "sora", "pika", "luma", "hailuo", "heygen", "midjourney", "capcut"]
@@ -689,15 +694,15 @@
   if (finder) {
     var PROG = {
       dm: { key: "", name: "AI Growth Marketing", url: "digital-marketing.html", open: ["student", "fresher", "pro"] },
-      sd: { key: "software-development", name: "Product Deployment Engineer", url: "software-development.html", open: ["student", "fresher", "pro"] },
+      sd: { key: "software-development", name: "Full Stack AI Engineer", url: "software-development.html", open: ["student", "fresher", "pro"] },
       ve: { key: "video-editing", name: "Motion Systems Designer", url: "video-editing.html", open: ["student", "fresher", "pro"] }
     };
     var WHY = {
       dm: { job: "Companies of every size need people who can run Meta and Google Ads, SEO and social media. You'll run real campaigns from week one.",
             freelance: "Local businesses pay for ads and social media help. You'll learn to run campaigns and show results with AI tools.",
             grow: "Learn to bring customers to your own business with Meta Ads, Google Ads, SEO and Instagram, and use AI to do it faster." },
-      sd: { job: "Learn Python, Java, C#, ASP.NET, SQL and React, build real projects, and use AI coding tools the way developers do at work.",
-            freelance: "Build websites and apps for clients with React, SQL and AI coding tools, and a GitHub portfolio to show your work.",
+      sd: { job: "Learn Python, React and SQL, add AI agents and RAG, deploy real projects, and use AI coding tools the way developers do at work.",
+            freelance: "Build websites and AI-powered apps for clients with Python, React and AI tools, and a GitHub portfolio to show your work.",
             grow: "Learn to build the websites and tools your business or idea needs, with AI to help you code faster." },
       ve: { job: "Every brand and creator needs editors. Learn Premiere Pro and AI video tools, and build a reel that gets you hired.",
             freelance: "Creators and brands pay for Reels, Shorts and YouTube edits. You'll learn fast, AI-assisted editing and build a portfolio.",

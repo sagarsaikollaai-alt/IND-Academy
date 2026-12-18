@@ -79,7 +79,7 @@
 
   /* Only courses with a batch date (and onlineBooking not false) take registrations. Right now that's
      AI Growth Marketing only (user, 2026-12-08); the others show "Batch not started yet" + call/WhatsApp. */
-  // v24 (user, 2026-12-14): a program with no start date but applicationsOpen (Product Deployment Engineer,
+  // v24 (user, 2026-12-14): a program with no start date but applicationsOpen (Full Stack AI Engineer,
   // Motion Systems Designer: "January") also gets the application form; submit opens its own WhatsApp group.
   var bookingOpen = !!(fee && (S.batchStart ? (!C || C.onlineBooking !== false || C.applicationsOpen) : (C && C.applicationsOpen)));
   show("[data-if-booking]", bookingOpen);
