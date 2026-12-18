@@ -112,7 +112,9 @@ Course box pitches (adapt the first half to the topic):
 A separate scheduled run checks the channel every few hours.
 1. `python3 tools/blog/youtube_new.py` lists new full-length public videos with no post yet
    (Shorts, unlisted videos and videos before the cutoff are skipped). If the list is empty, stop.
-2. Take the oldest one (one video per run). `python3 tools/blog/transcript_fetch.py <id> /tmp/<id>.txt`
+2. Take the oldest one (one video per run). Get the transcript with the **Supadata connector**
+   (`supadata_transcript`, lang `te`, text true, mode `auto`) when the run has it; otherwise
+   `python3 tools/blog/transcript_fetch.py <id> /tmp/<id>.txt`
    gets the full transcript from Supadata (the video's captions, or an AI transcript when there are
    none), usually in Telugu. Translate it faithfully to English yourself as you write. If it fails,
    publish nothing and report the error (for example, a missing API key or no credits left).
