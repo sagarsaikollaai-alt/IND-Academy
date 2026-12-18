@@ -107,6 +107,9 @@ Course box pitches (adapt the first half to the topic):
 ## Posts from new IND Academy YouTube videos
 A separate scheduled run checks the channel every few hours, using only the official YouTube
 Data API with the channel owner's Google sign-in (no third-party services or connectors).
+**Only full-length (long) videos become posts. Never write a post from a YouTube Short**, even
+when someone shares a Short's link: Shorts are clips of the long videos. `youtube_captions.py`
+skips anything 3 minutes or shorter.
 1. `python3 tools/blog/youtube_captions.py` finds the oldest new full-length upload (public or
    unlisted; Shorts, private videos and videos before the cutoff are skipped) and downloads its
    YouTube captions, usually Telugu, to the `transcript_file` it prints. If it prints `[]`, stop.
