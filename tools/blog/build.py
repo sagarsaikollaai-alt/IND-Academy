@@ -81,9 +81,13 @@ def build():
         if p.get('youtube'):
             if not re.fullmatch(r'[A-Za-z0-9_-]{11}', p['youtube']): sys.exit('%s: bad youtube id' % p['slug'])
             vt = html.escape(p.get('video_title') or p['title'])
-            vid = ('\n    <div class="post-video"><iframe src="https://www.youtube-nocookie.com/embed/' + p['youtube'] +
-                   '" title="' + vt + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>\n'
-                   '    <p class="post-video-note">This article is based on our Telugu video: <a href="https://www.youtube.com/watch?v=' + p['youtube'] +
+            # A thumbnail that opens the video on YouTube: always works, even when a video's owner
+            # has turned off playback on other websites, and loads faster than an embedded player.
+            yurl = 'https://www.youtube.com/watch?v=' + p['youtube']
+            vid = ('\n    <a class="post-video" href="' + yurl + '" target="_blank" rel="noopener" aria-label="Watch on YouTube: ' + vt + '">'
+                   '<img src="https://i.ytimg.com/vi/' + p['youtube'] + '/hqdefault.jpg" alt="' + vt + '" loading="lazy" width="480" height="360">'
+                   '<span class="pv-play" aria-hidden="true"></span><span class="pv-label">Watch on YouTube</span></a>\n'
+                   '    <p class="post-video-note">This article is based on our Telugu video: <a href="' + yurl +
                    '" target="_blank" rel="noopener">' + vt + '</a></p>\n')
         src = ''
         if p.get('sources'):
