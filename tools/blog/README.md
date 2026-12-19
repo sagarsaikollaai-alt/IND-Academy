@@ -35,7 +35,7 @@ specific new tool unless it is in the list below; say instead that the course te
 behind it and is updated as new AI tools launch. Never link to or mention the video editing course.
 
 ### What each course covers (only claim these)
-- **Full Stack AI Engineer (software development, 6 months; renamed from Full Stack AI Engineer
+- **Full Stack AI Engineer (software development, 6 months; renamed from Product Deployment Engineer
   on 2026-12-19):** Python; Git, GitHub and Linux basics; HTML, CSS and JavaScript; React; back end
   with FastAPI and REST APIs; databases and SQL; authentication and web security; testing; coding
   with AI (ChatGPT, Claude, GitHub Copilot, Cursor); AI engineering with LLM APIs and RAG; AI agents
