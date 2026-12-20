@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PLVCR6QV');}</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is MCP? GitHub Copilot's New MCP Apps Explained | IND Academy</title>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://indacademy.in/blog/mcp-apps-github-copilot-what-is-mcp.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<meta name="description" content="GitHub&#x27;s Copilot app now shows interactive MCP Apps like charts and forms in chat. What MCP is, why it matters for developer jobs, and a first project to build.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IND Academy">
+<meta property="og:title" content="What Is MCP? GitHub Copilot&#x27;s New MCP Apps Explained | IND Academy">
+<meta property="og:description" content="GitHub&#x27;s Copilot app now shows interactive MCP Apps like charts and forms in chat. What MCP is, why it matters for developer jobs, and a first project to build.">
+<meta property="og:url" content="https://indacademy.in/blog/mcp-apps-github-copilot-what-is-mcp.html">
+<meta property="og:image" content="https://indacademy.in/assets/og-home.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "GitHub Copilot Now Runs Interactive MCP Apps: What MCP Is and Why New Developers Should Learn It", "description": "GitHub's Copilot app now shows interactive MCP Apps like charts and forms in chat. What MCP is, why it matters for developer jobs, and a first project to build.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "IND Academy", "url": "https://indacademy.in/"}, "publisher": {"@type": "Organization", "name": "IND Academy", "logo": {"@type": "ImageObject", "url": "https://indacademy.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://indacademy.in/blog/mcp-apps-github-copilot-what-is-mcp.html", "image": "https://indacademy.in/assets/og-home.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IND Academy", "item": "https://indacademy.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://indacademy.in/blog/"}, {"@type": "ListItem", "position": 3, "name": "GitHub Copilot Now Runs Interactive MCP Apps: What MCP Is and Why New Developers Should Learn It", "item": "https://indacademy.in/blog/mcp-apps-github-copilot-what-is-mcp.html"}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLVCR6QV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="nav solid" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="IND Academy home"><img src="/assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+    <div class="nav-cta"><a class="btn btn-line sm" href="/">← Back to Home</a></div>
+  </div>
+</header>
+
+<main class="page doc-page blog-post">
+  <article class="narrow">
+    <p class="post-crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>Software development</span></p>
+    <h1>GitHub Copilot Now Runs Interactive MCP Apps: What MCP Is and Why New Developers Should Learn It</h1>
+    <p class="post-meta">By the IND Academy team · 20 December 2026 · 7 min read</p>
+
+<p class="lead">On 16 December 2026, GitHub added interactive MCP Apps to the GitHub Copilot app, in public preview. When a connected tool returns an MCP App, you can explore a chart, inspect a dashboard or fill in a form right inside the chat with Copilot, instead of switching to another website. If "MCP" sounds like jargon, this post explains it in plain words, why it matters for your career, and a small project you can build to learn it.</p>
+
+<h2>What GitHub launched</h2>
+<p>According to GitHub's changelog:</p>
+<ul>
+<li>When a tool from a connected MCP server returns an <b>MCP App</b>, you can use it interactively in the Copilot app: explore a chart, inspect a dashboard or fill out a form.</li>
+<li>You can use the app directly in the conversation, or open supported views in the session's side panel to keep them visible while you keep chatting.</li>
+<li>GitHub's examples: connect the Datadog MCP server to explore an interactive latency chart, or the Excalidraw MCP server to open an interactive architecture diagram, without leaving the conversation.</li>
+<li>Tools that don't offer an interactive view still work as before.</li>
+</ul>
+<p>It's a public preview, so features can change. To try it, you connect an MCP server that offers an MCP App.</p>
+
+<h2>So what is MCP?</h2>
+<p>MCP stands for <b>Model Context Protocol</b>. The official MCP website describes it as an open-source standard for connecting AI applications to external systems: data sources like files and databases, tools like search engines and calculators, and workflows. It compares MCP to a <b>USB-C port for AI applications</b>: just as one USB-C port lets you connect many different devices, MCP gives AI apps one standard way to connect to many tools.</p>
+<p>Before standards like this, every AI app needed its own custom connection to every tool. With MCP, a developer builds an <b>MCP server</b> once, for example one that gives access to a company's database, and any AI app that supports MCP can use it. The MCP website lists Claude, ChatGPT, Visual Studio Code and Cursor among the clients that support it.</p>
+<p>There are three pieces to know:</p>
+<ul>
+<li><b>MCP servers</b> expose data and tools, such as "search our product list" or "create a support ticket".</li>
+<li><b>MCP clients</b> are the AI apps that connect to those servers, such as Copilot, Claude or an editor.</li>
+<li><b>MCP Apps</b> are interactive screens, like charts and forms, that a server can show inside the AI client. That's the part GitHub just added to the Copilot app.</li>
+</ul>
+
+<h2>Why this matters for developers</h2>
+<p>AI assistants are moving from "answer questions" to "do work", and doing work means connecting to real systems: code repositories, databases, dashboards, ticket systems. MCP is becoming a common way to make those connections. For a developer, that opens up practical skills companies need:</p>
+<ul>
+<li><b>Building MCP servers</b> that safely expose a company's data or tools to AI assistants.</li>
+<li><b>Connecting AI agents to tools</b> so they can complete multi-step tasks.</li>
+<li><b>Building the interfaces</b> people use to check and approve what an AI is doing, which is where MCP Apps come in.</li>
+</ul>
+<p>Notice that most of this is ordinary software engineering: APIs, databases, authentication, front-end screens and testing. MCP is a new connector, but it's built on skills every full stack developer needs.</p>
+
+<h2>A beginner project: your first MCP server</h2>
+<p>A small MCP project makes a strong portfolio piece because few freshers have one yet. Here's a simple plan:</p>
+<ol>
+<li><b>Learn the basics first.</b> You should be comfortable with Python functions, JSON and calling an API before you start.</li>
+<li><b>Read the official guide.</b> The MCP website has guides for building servers, clients and MCP Apps. Follow the server guide step by step.</li>
+<li><b>Pick a tiny, useful tool.</b> For example, a server that searches your college's timetable or a list of your own notes, with one function such as "find classes on a given day".</li>
+<li><b>Connect it to an AI client</b> that supports MCP, and ask questions that make the AI use your tool.</li>
+<li><b>Test the edge cases.</b> What happens with a wrong date, an empty result or a very long question? Fix the problems you find.</li>
+<li><b>Document it.</b> Put the code on GitHub with a clear README: what the tool does, how to run it, and a short screen recording.</li>
+</ol>
+
+<h2>Stay safe: MCP gives AI real access</h2>
+<p>Because MCP lets an AI read data and take actions, mistakes matter more. The MCP website has a full section on security considerations, and these basics are a good start:</p>
+<ul>
+<li><b>Only connect servers you trust.</b> A server can see whatever you send to it and can return anything.</li>
+<li><b>Give the minimum access.</b> If a tool only needs to read data, don't let it write or delete.</li>
+<li><b>Never put passwords or API keys in your code.</b> Use environment variables, and keep secret files out of GitHub.</li>
+<li><b>Keep a human in the loop</b> for actions that change things, like sending messages or editing records.</li>
+</ul>
+<p>Clean, reviewed code matters here too; our post on <a href="/blog/github-copilot-code-review-pull-requests.html">AI code reviews and clean pull requests</a> covers the habits teams expect.</p>
+
+<h2>What this means for software jobs</h2>
+<p>Companies are adding AI assistants to their products and internal tools, and those assistants need safe, reliable connections to real systems. Developers who understand both normal full stack work and how AI agents connect to tools will be valuable, because they can build the whole thing: the data, the API, the AI connection and the screen people use. You don't need to be an AI researcher for this. You need strong fundamentals and hands-on practice with the new standards as they appear.</p>
+
+<h2>How this connects to IND Academy's Full Stack AI Engineer</h2>
+<p>MCP is part of the AI Agents &amp; MCP module in our <a href="/software-development.html">Full Stack AI Engineer course</a>. Around it, you learn the full stack skills MCP depends on: Python, FastAPI and REST APIs, databases and SQL, authentication and web security, React for interfaces, testing, and AI engineering with LLM APIs and RAG. You also learn to code with AI tools like ChatGPT, Claude, GitHub Copilot and Cursor, and to deploy your projects with Docker, CI/CD and the cloud.</p>
+<p>We don't claim the course covers GitHub's MCP Apps preview specifically. It's brand new and may change. The course teaches the skills behind it and is updated as new AI tools launch. Classes are live and in Telugu, with real client projects, a GitHub portfolio and job support until you're hired.</p>
+
+    <h2>Sources</h2>
+    <ul class="post-sources"><li><a href="https://github.blog/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/" rel="nofollow noopener" target="_blank">GitHub Changelog: MCP Apps in the GitHub Copilot app (16 Dec 2026)</a></li><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" rel="nofollow noopener" target="_blank">Model Context Protocol: What is MCP? (official introduction)</a></li></ul>
+    <div class="blog-cta">
+      <p class="post-tag">Software development course in Hyderabad</p>
+      <h3>Learn this with IND Academy: Full Stack AI Engineer</h3>
+      <p>Building AI agents that connect to real tools with MCP is part of this course. Our 6-month software development course covers this live and in Telugu, and you finish with deployed projects on GitHub.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/software-development.html">See the course</a><a class="btn btn-line" href="/register.html?c=software-development">Apply for a seat</a></div>
+    </div>
+    <h2>More from the blog</h2>
+    <div class="post-list"><a class="post-card" href="/blog/github-copilot-code-review-pull-requests.html"><span class="post-tag">Software development</span><h2>GitHub Copilot Code Review Is Now Generally Available: What AI Pull Request Reviews Mean for New Developers</h2><p>GitHub Copilot code review can now pick its review depth, flag leaked secrets and risky packages. What launched, who can use it, and the habits freshers need.</p><span class="post-more">Read article · 7 min read</span></a><a class="post-card" href="/blog/10-lpa-software-job-fresher-plan.html"><span class="post-tag">Software development</span><h2>How to Get a 10 LPA Software Job as a Fresher: A Practical Plan</h2><p>What to learn, what to put on your resume and how to fix missing interview calls, explained through one cinema-ticket interview question.</p><span class="post-more">Read article · 9 min read</span></a><a class="post-card" href="/blog/google-ads-ai-max-updates-beginners.html"><span class="post-tag">Digital marketing</span><h2>Google Ads AI Max Gets 4 New Updates: How Beginners Should Manage AI-Driven Search Campaigns</h2><p>Google Ads is rolling out four AI Max updates: new filters, tracking warnings, landing page checks and faster text guidelines. What changed and how to use it.</p><span class="post-more">Read article · 7 min read</span></a></div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+        <p class="foot-tag">Learn today. Build your tomorrow.</p>
+      </div>
+      <span data-wa-wrap><a class="btn btn-gold" href="#" data-wa>Chat with us on WhatsApp</a></span>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="/software-development.html">Full Stack AI Engineer</a></li>
+          <li><a href="/digital-marketing.html">AI Growth Marketing</a></li>
+          <li><a href="/video-editing.html">Motion Systems Designer</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Visit us</h4>
+        <ul class="foot-contact">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><a data-map href="#" target="_blank" rel="noopener"><span data-v="address">H. No. 7-1-28/12/1, 1st floor above Naturals, Lal Bungalow, Ameerpet, Hyderabad, Telangana 500016</span></a></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a data-tel href="#"><span data-v="phone">+91 72860 42944</span></a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><a data-social="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg><a data-social="youtube" href="#" target="_blank" rel="noopener" hidden>YouTube</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><a data-social="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="/#about">About Us</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/policies.html#terms">Terms &amp; Conditions</a></li>
+          <li><a href="/policies.html#privacy">Privacy Policy</a></li>
+          <li><a href="/policies.html#refund">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> IND Academy</p>
+      <p>An initiative of <span data-v="legalName">Brightlume Digital Media Private Limited</span>.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>
