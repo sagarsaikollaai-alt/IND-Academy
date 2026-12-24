@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PLVCR6QV');}</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copilot Custom Instructions and Dotfiles: A Beginner's Guide | IND Academy</title>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://indacademy.in/blog/github-copilot-custom-instructions-dotfiles.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<meta name="description" content="Copilot now syncs your personal instructions, skills and agents to cloud sessions via dotfiles. What changed, how to set it up, and how to write good rules.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IND Academy">
+<meta property="og:title" content="Copilot Custom Instructions and Dotfiles: A Beginner&#x27;s Guide | IND Academy">
+<meta property="og:description" content="Copilot now syncs your personal instructions, skills and agents to cloud sessions via dotfiles. What changed, how to set it up, and how to write good rules.">
+<meta property="og:url" content="https://indacademy.in/blog/github-copilot-custom-instructions-dotfiles.html">
+<meta property="og:image" content="https://indacademy.in/assets/og-home.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "GitHub Copilot Now Remembers Your Instructions in the Cloud: How to Write Custom Instructions That Improve AI Code", "description": "Copilot now syncs your personal instructions, skills and agents to cloud sessions via dotfiles. What changed, how to set it up, and how to write good rules.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en", "author": {"@type": "Organization", "name": "IND Academy", "url": "https://indacademy.in/"}, "publisher": {"@type": "Organization", "name": "IND Academy", "logo": {"@type": "ImageObject", "url": "https://indacademy.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://indacademy.in/blog/github-copilot-custom-instructions-dotfiles.html", "image": "https://indacademy.in/assets/og-home.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IND Academy", "item": "https://indacademy.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://indacademy.in/blog/"}, {"@type": "ListItem", "position": 3, "name": "GitHub Copilot Now Remembers Your Instructions in the Cloud: How to Write Custom Instructions That Improve AI Code", "item": "https://indacademy.in/blog/github-copilot-custom-instructions-dotfiles.html"}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLVCR6QV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="nav solid" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="IND Academy home"><img src="/assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+    <div class="nav-cta"><a class="btn btn-line sm" href="/">← Back to Home</a></div>
+  </div>
+</header>
+
+<main class="page doc-page blog-post">
+  <article class="narrow">
+    <p class="post-crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>Software development</span></p>
+    <h1>GitHub Copilot Now Remembers Your Instructions in the Cloud: How to Write Custom Instructions That Improve AI Code</h1>
+    <p class="post-meta">By the IND Academy team · 24 December 2026 · 7 min read</p>
+
+<p>Most people use AI coding assistants by typing a request and hoping for the best. Professional developers do something smarter: they give the assistant standing instructions about how they like to work, so they don't have to repeat themselves in every chat. On 17 December 2026, GitHub made this easier in Copilot. Your personal instructions, skills and custom agents can now follow you into Copilot's cloud sessions through a dotfiles repository. Here's what changed, and how to write instructions that actually improve the code you get.</p>
+
+<h2>What GitHub announced</h2>
+<p>According to GitHub's changelog, you can now bring your personal skills, custom agents and custom instructions into Copilot in the cloud by pushing them to your dotfiles repository. They follow you across cloud sessions, whichever client you use to start them, including github.com and GitHub Mobile.</p>
+<p>Before this, customisations saved in your local <i>~/.copilot</i> folder only worked on your own computer. Skills and agents defined inside a project repository worked in cloud sessions for that repository, but weren't personal to you or available across your other projects.</p>
+<p>GitHub says this is available now on github.com and GitHub Enterprise Cloud, and will be supported in GitHub Enterprise Server 3.25.</p>
+
+<h2>The three kinds of customisation</h2>
+<p>GitHub's documentation describes a <i>.copilot</i> folder at the root of your dotfiles repository, with three kinds of file:</p>
+<ul>
+<li><b>Personal instructions</b> in <i>.copilot/copilot-instructions.md</i>: guidance that applies across all your repositories, such as your preferred coding conventions or response style.</li>
+<li><b>Personal skills</b> in <i>.copilot/skills/SKILL-NAME/SKILL.md</i>: repeatable workflows with instructions, scripts and resources.</li>
+<li><b>Custom agents</b> in <i>.copilot/agents/AGENT-NAME.agent.md</i>: specialist agents with their own instructions and tools, such as a code reviewer.</li>
+</ul>
+<p>GitHub's examples of personal instructions include "Always provide examples in TypeScript" and "Use a helpful, collegial tone. Keep explanations brief, but provide enough context to understand the code."</p>
+
+<h2>How to set it up</h2>
+<ol>
+<li>Create a personal repository for your dotfiles, or use one you already have. It can be public or private.</li>
+<li>Add a <i>.copilot</i> folder at the root with the files you want.</li>
+<li>Commit and push.</li>
+<li>In your Copilot cloud settings, select your dotfiles repository and turn on <b>Sync your customizations to the cloud</b>.</li>
+<li>Check the <b>Installed</b> tab on the Copilot Customize page to see your synced skills and agents.</li>
+</ol>
+<p>GitHub's documentation adds some important notes. Dotfiles personalisation works only in cloud sandboxes, not in sessions that run on GitHub Actions. The dotfiles setting is shared with GitHub Codespaces, so changing it for one changes it for the other. And Copilot copies the <b>entire</b> repository into the cloud sandbox, not just the <i>.copilot</i> folder.</p>
+<p>That last point leads to GitHub's most important warning: <b>don't commit secrets or credentials to your dotfiles repository</b>. If you're not sure why that matters, read our post on <a href="/blog/github-copilot-secret-scanning-api-keys-beginners.html">keeping API keys out of your code</a>.</p>
+
+<h2>How instructions are combined</h2>
+<p>GitHub's docs explain that several sets of instructions can apply to one request. Personal instructions have the highest priority, then repository instructions, then organisation instructions, but all relevant sets are given to Copilot. GitHub advises avoiding conflicting instructions where possible. For example, if your personal file says "use tabs" and the project's says "use spaces", you're making the assistant guess.</p>
+<p>A sensible split for most developers is to keep personal preferences (explanation style, how you like code reviewed) in your personal file, and project rules (framework, folder structure, test commands) in the project repository, where your whole team can see them.</p>
+
+<h2>How to write instructions that actually help</h2>
+<p>Whatever AI assistant you use, the same principles apply. Good instructions are short, specific and checkable.</p>
+<ul>
+<li><b>Be specific.</b> "Write clean code" means nothing to an AI. "Use type hints on all Python functions" is clear.</li>
+<li><b>State your stack.</b> For example: "Back end is Python with FastAPI. Front end is React. Use SQL through parameterised queries."</li>
+<li><b>Ask for tests.</b> "When you add a function, add or update a pytest test for it." This one line catches a lot of AI mistakes.</li>
+<li><b>Set safety rules.</b> "Never hard-code API keys or passwords; read them from environment variables."</li>
+<li><b>Ask it to explain when you're learning.</b> "After each change, explain in two or three sentences what you changed and why." This turns every session into a lesson.</li>
+<li><b>Keep it short.</b> A page of clear rules works better than ten pages of preferences. Review it every month and delete what no longer helps.</li>
+</ul>
+
+<h2>A starter instruction file for students</h2>
+<p>Here's an example you could adapt for your own personal instructions. It's a starting point, not an official template:</p>
+<ul>
+<li>I'm learning. Explain changes briefly in plain English after you make them.</li>
+<li>Use Python with type hints, and follow PEP 8 naming.</li>
+<li>For web back ends, use FastAPI. For front ends, use React with function components.</li>
+<li>Add or update tests for any new function.</li>
+<li>Never put secrets in code. Use environment variables and update .env.example.</li>
+<li>Prefer simple, readable solutions over clever ones.</li>
+<li>If my request is unclear, ask one question before writing code.</li>
+</ul>
+
+<h2>Why this matters for your career</h2>
+<p>Companies increasingly expect developers to work well with AI tools, and that includes setting them up properly, not just chatting with them. Writing clear instructions is closely related to writing clear specifications and code review comments, skills teams value whether or not AI is involved. Keeping a tidy dotfiles repository on your GitHub profile also shows that you think about your own workflow. For a related building block, see our post on <a href="/blog/mcp-apps-github-copilot-what-is-mcp.html">MCP and MCP Apps in GitHub Copilot</a>.</p>
+
+<h2>How this connects to IND Academy's Full Stack AI Engineer</h2>
+<p>Our <a href="/software-development.html">Full Stack AI Engineer course</a> covers Git, GitHub and Linux basics, Python, React, FastAPI back ends, testing, and coding with AI tools such as ChatGPT, Claude, GitHub Copilot and Cursor, as well as AI agents with LangGraph and MCP. Learning to guide AI assistants with clear instructions fits naturally into that work.</p>
+<p>We don't claim the course teaches this specific Copilot dotfiles feature, which is new and may change. What you build is a GitHub portfolio of deployed projects, including real BrightLume client work, with interview preparation and job support until you're hired.</p>
+
+    <h2>Sources</h2>
+    <ul class="post-sources"><li><a href="https://github.blog/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/" rel="nofollow noopener" target="_blank">GitHub Changelog: Customize GitHub Copilot in the cloud with dotfiles (17 Dec 2026)</a></li><li><a href="https://docs.github.com/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/personalize-cloud-sessions" rel="nofollow noopener" target="_blank">GitHub Docs: Personalizing your cloud sessions</a></li></ul>
+    <div class="blog-cta">
+      <p class="post-tag">Software development course in Hyderabad</p>
+      <h3>Learn this with IND Academy: Full Stack AI Engineer</h3>
+      <p>Coding with AI tools like GitHub Copilot is part of the course. Our 6-month software development course covers this live and in Telugu, and you finish with deployed projects on GitHub.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/software-development.html">See the course</a><a class="btn btn-line" href="/register.html?c=software-development">Apply for a seat</a></div>
+    </div>
+    <h2>More from the blog</h2>
+    <div class="post-list"><a class="post-card" href="/blog/github-copilot-secret-scanning-api-keys-beginners.html"><span class="post-tag">Software development</span><h2>GitHub Copilot Now Uses AI to Catch Leaked Passwords in VS Code: How to Keep API Keys Out of Your Code</h2><p>Copilot's security review in VS Code can now use AI to spot passwords, and GitHub CLI tokens now expire. What changed, and how beginners keep API keys safe.</p><span class="post-more">Read article · 7 min read</span></a><a class="post-card" href="/blog/claude-opus-5-6-sonnet-5-6-developers.html"><span class="post-tag">Software development</span><h2>Claude Opus 5.6 and Sonnet 5.6 Are Here: What Developers and Students Need to Know</h2><p>Anthropic released Claude Opus 5.6 and Sonnet 5.6, now in GitHub Copilot and free on claude.ai with Sonnet. What changed, prices, how students should use it.</p><span class="post-more">Read article · 7 min read</span></a><a class="post-card" href="/blog/openai-voyager-gpt-ada-what-it-means-for-jobs.html"><span class="post-tag">AI</span><h2>OpenAI Voyager and GPT-Ada: What AI That Builds Chips, Robots and Software Means for Your Career</h2><p>OpenAI's Voyager programme offers GPT-Ada to select partners. What it can do, why a 2-day JavaScript engine matters, and the skills that still count.</p><span class="post-more">Read article · 7 min read</span></a></div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+        <p class="foot-tag">Learn today. Build your tomorrow.</p>
+      </div>
+      <span data-wa-wrap><a class="btn btn-gold" href="#" data-wa>Chat with us on WhatsApp</a></span>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="/software-development.html">Full Stack AI Engineer</a></li>
+          <li><a href="/digital-marketing.html">AI Growth Marketing</a></li>
+          <li><a href="/video-editing.html">Motion Systems Designer</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Visit us</h4>
+        <ul class="foot-contact">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><a data-map href="#" target="_blank" rel="noopener"><span data-v="address">H. No. 7-1-28/12/1, 1st floor above Naturals, Lal Bungalow, Ameerpet, Hyderabad, Telangana 500016</span></a></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a data-tel href="#"><span data-v="phone">+91 72860 42944</span></a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><a data-social="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg><a data-social="youtube" href="#" target="_blank" rel="noopener" hidden>YouTube</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><a data-social="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="/#about">About Us</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/policies.html#terms">Terms &amp; Conditions</a></li>
+          <li><a href="/policies.html#privacy">Privacy Policy</a></li>
+          <li><a href="/policies.html#refund">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> IND Academy</p>
+      <p>An initiative of <span data-v="legalName">Brightlume Digital Media Private Limited</span>.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>
