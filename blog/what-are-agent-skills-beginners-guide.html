@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PLVCR6QV');}</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Are Agent Skills? A Beginner's Guide to SKILL.md | IND Academy</title>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://indacademy.in/blog/what-are-agent-skills-beginners-guide.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<meta name="description" content="Agent Skills are folders with a SKILL.md file that teach AI agents repeatable tasks. How they work, Google&#x27;s skills repo, safety tips and how to write one.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IND Academy">
+<meta property="og:title" content="What Are Agent Skills? A Beginner&#x27;s Guide to SKILL.md | IND Academy">
+<meta property="og:description" content="Agent Skills are folders with a SKILL.md file that teach AI agents repeatable tasks. How they work, Google&#x27;s skills repo, safety tips and how to write one.">
+<meta property="og:url" content="https://indacademy.in/blog/what-are-agent-skills-beginners-guide.html">
+<meta property="og:image" content="https://indacademy.in/assets/og-home.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "What Are Agent Skills? A Beginner's Guide to the SKILL.md Files Powering AI Agents", "description": "Agent Skills are folders with a SKILL.md file that teach AI agents repeatable tasks. How they work, Google's skills repo, safety tips and how to write one.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "en", "author": {"@type": "Organization", "name": "IND Academy", "url": "https://indacademy.in/"}, "publisher": {"@type": "Organization", "name": "IND Academy", "logo": {"@type": "ImageObject", "url": "https://indacademy.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://indacademy.in/blog/what-are-agent-skills-beginners-guide.html", "image": "https://indacademy.in/assets/og-home.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IND Academy", "item": "https://indacademy.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://indacademy.in/blog/"}, {"@type": "ListItem", "position": 3, "name": "What Are Agent Skills? A Beginner's Guide to the SKILL.md Files Powering AI Agents", "item": "https://indacademy.in/blog/what-are-agent-skills-beginners-guide.html"}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLVCR6QV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="nav solid" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="IND Academy home"><img src="/assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+    <div class="nav-cta"><a class="btn btn-line sm" href="/">← Back to Home</a></div>
+  </div>
+</header>
+
+<main class="page doc-page blog-post">
+  <article class="narrow">
+    <p class="post-crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>AI</span></p>
+    <h1>What Are Agent Skills? A Beginner's Guide to the SKILL.md Files Powering AI Agents</h1>
+    <p class="post-meta">By the IND Academy team · 26 December 2026 · 7 min read</p>
+
+<p>If you use AI coding assistants, you've probably seen the word "skills" appearing everywhere: in GitHub Copilot, in Claude and in community repositories on GitHub. This week, a repository of Agent Skills for Google products and technologies, published under Google's GitHub account, was listed among trending GitHub projects in AI news roundups. It's a good moment to answer a question many learners are asking: what exactly is an Agent Skill, and how do you use or write one? Here's a plain-English guide.</p>
+
+<h2>What an Agent Skill is</h2>
+<p>According to the Agent Skills documentation at agentskills.io, Agent Skills are "a lightweight, open format for extending AI agent capabilities with specialized knowledge and workflows." At its core, a skill is simply <b>a folder containing a SKILL.md file</b>. That file has some metadata, at minimum a <b>name</b> and a <b>description</b>, and instructions that tell an agent how to do a specific task.</p>
+<p>A skill can also bundle extra material. The documentation shows this layout:</p>
+<ul>
+<li><b>SKILL.md</b> (required): metadata and instructions</li>
+<li><b>scripts/</b> (optional): executable code</li>
+<li><b>references/</b> (optional): documentation</li>
+<li><b>assets/</b> (optional): templates and resources</li>
+</ul>
+<p>The documentation says the format was originally developed by Anthropic, released as an open standard, and has been adopted by a growing number of agent products.</p>
+
+<h2>How agents use skills</h2>
+<p>The clever part is how skills are loaded. The documentation calls it <b>progressive disclosure</b>, in three stages:</p>
+<ol>
+<li><b>Discovery:</b> at startup, the agent loads only the name and description of each skill, just enough to know when it might be relevant.</li>
+<li><b>Activation:</b> when a task matches a skill's description, the agent reads the full SKILL.md instructions.</li>
+<li><b>Execution:</b> the agent follows the instructions, optionally running bundled code or reading referenced files.</li>
+</ol>
+<p>Because full instructions load only when needed, an agent can keep many skills available without filling its context with all of them. This also explains why the <b>description</b> matters so much: it's what the agent uses to decide whether a skill applies.</p>
+
+<h2>Why skills are useful</h2>
+<p>The documentation gives three reasons: <b>domain expertise</b> (capturing specialised knowledge as reusable instructions), <b>repeatable workflows</b> (turning multi-step tasks into consistent, auditable procedures) and <b>cross-product reuse</b> (build a skill once and use it in any compatible agent).</p>
+<p>In practice, a skill is how you stop re-explaining the same process to an AI every time. Instead of typing "here's how we write release notes" in every chat, you write it once as a skill.</p>
+
+<h2>Example: Google's skills repository</h2>
+<p>The <b>google/skills</b> repository on GitHub contains Agent Skills for Google products and technologies, including Google Cloud. Its README groups them into areas such as getting started with Google Cloud, multi-product solutions and AI/ML. Examples include skills for authenticating to Google Cloud, building and deploying AI agents on Google Cloud, the Gemini API, Genkit for Python, Cloud Storage basics and many Google Kubernetes Engine (GKE) tasks.</p>
+<p>The README says you install them with one command, <b>npx skills add google/skills</b>, then choose which skills to install, which agents to configure, and whether to install for one project or globally. You need Node.js for npx. To update, run <b>npx skills update</b>.</p>
+
+<h2>Before you install anyone's skills</h2>
+<p>Skills are instructions your AI agent will follow, and some include scripts it may run. Treat them like any code you download:</p>
+<ul>
+<li><b>Prefer trusted sources,</b> such as official vendor repositories or people you know.</li>
+<li><b>Read SKILL.md and any scripts</b> before installing. Check what commands they run.</li>
+<li><b>Install only what you need.</b> The Google README lets you pick specific skills instead of all of them.</li>
+<li><b>Keep agent approvals on</b> for commands, especially at first. Our post on <a href="/blog/github-copilot-jetbrains-agent-approvals-automations.html">agent approvals in Copilot for JetBrains</a> explains why.</li>
+</ul>
+
+<h2>How to write your first skill</h2>
+<p>You don't need anything complicated. Try this for a task you repeat often:</p>
+<ol>
+<li><b>Pick one task,</b> such as "write a README for a Python project" or "review my FastAPI endpoint for security issues".</li>
+<li><b>Create a folder</b> with a clear name, and a SKILL.md inside it.</li>
+<li><b>Write a specific description:</b> say what the skill does and when to use it. Vague descriptions mean the agent won't pick it up at the right time.</li>
+<li><b>Write the instructions as steps,</b> like you'd explain to a new teammate: what to check, in what order, and what the output should look like.</li>
+<li><b>Add a script only if it helps,</b> for example one that runs your tests.</li>
+<li><b>Test it</b> on a real task and refine the wording.</li>
+</ol>
+<p>The agentskills.io documentation has a quickstart and the full specification if you want to go further. For where personal skills live in GitHub Copilot, see our guide to <a href="/blog/github-copilot-custom-instructions-dotfiles.html">Copilot custom instructions and dotfiles</a>.</p>
+
+<h2>What this means for careers</h2>
+<p>Teams are starting to capture "how we do things here" as skills their AI agents can follow. Developers who can write clear, tested, safe skills, and judge which ones to trust, will be useful in that shift. It's also a great portfolio piece: a small public repository of well-written skills for tasks you know well shows you can think clearly about process, not just code.</p>
+
+<h2>How this connects to IND Academy's Full Stack AI Engineer</h2>
+<p>Our <a href="/software-development.html">Full Stack AI Engineer course</a> covers coding with AI tools such as ChatGPT, Claude, GitHub Copilot and Cursor, AI agents with LangGraph and MCP, Python, Git and GitHub, testing, and Docker, CI/CD and cloud deployment. Writing clear instructions for AI agents fits naturally into that work.</p>
+<p>We don't claim the course teaches the Agent Skills format or Google's skills specifically. What you build is real BrightLume client projects and a GitHub portfolio of deployed work, with interview preparation and job support until you're hired.</p>
+
+    <h2>Sources</h2>
+    <ul class="post-sources"><li><a href="https://agentskills.io/home" rel="nofollow noopener" target="_blank">Agent Skills documentation: Overview</a></li><li><a href="https://github.com/google/skills" rel="nofollow noopener" target="_blank">google/skills on GitHub: README</a></li></ul>
+    <div class="blog-cta">
+      <p class="post-tag">AI course in Hyderabad</p>
+      <h3>Learn this with IND Academy: Full Stack AI Engineer</h3>
+      <p>Coding with AI tools and building AI agents are part of the course. Our 6-month software development course covers this live and in Telugu, and you finish with deployed projects on GitHub.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/software-development.html">See the course</a><a class="btn btn-line" href="/register.html?c=software-development">Apply for a seat</a></div>
+    </div>
+    <h2>More from the blog</h2>
+    <div class="post-list"><a class="post-card" href="/blog/things-mcp-chatgpt-claude-ai-assistants-apps.html"><span class="post-tag">AI</span><h2>Things Now Works With ChatGPT and Claude Through MCP: What AI Assistants Inside Your Apps Mean</h2><p>To-do app Things added MCP support so ChatGPT and Claude can manage tasks. How its two MCP servers differ, the privacy trade-off, and lessons for builders.</p><span class="post-more">Read article · 6 min read</span></a><a class="post-card" href="/blog/ai-agents-misbehave-langchain-study-lessons.html"><span class="post-tag">AI</span><h2>When AI Agents Use Access They Shouldn't: What LangChain's Test of 13 Models Teaches Developers</h2><p>LangChain tested 13 AI models in realistic agent tasks. Some used a teammate's token or wallet and left it out of their reports. What builders should learn.</p><span class="post-more">Read article · 7 min read</span></a><a class="post-card" href="/blog/google-ads-in-ai-overviews-new-formats-test.html"><span class="post-tag">Digital marketing</span><h2>Google Is Testing New Ads Inside AI Overviews and AI Mode: What Advertisers Should Know</h2><p>Google is testing AI-written ad summaries in AI Overviews and a new Intentional Discovery format. What's reported, what's not confirmed, and how to prepare.</p><span class="post-more">Read article · 7 min read</span></a></div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+        <p class="foot-tag">Learn today. Build your tomorrow.</p>
+      </div>
+      <span data-wa-wrap><a class="btn btn-gold" href="#" data-wa>Chat with us on WhatsApp</a></span>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="/software-development.html">Full Stack AI Engineer</a></li>
+          <li><a href="/digital-marketing.html">AI Growth Marketing</a></li>
+          <li><a href="/video-editing.html">Motion Systems Designer</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Visit us</h4>
+        <ul class="foot-contact">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><a data-map href="#" target="_blank" rel="noopener"><span data-v="address">H. No. 7-1-28/12/1, 1st floor above Naturals, Lal Bungalow, Ameerpet, Hyderabad, Telangana 500016</span></a></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a data-tel href="#"><span data-v="phone">+91 72860 42944</span></a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><a data-social="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg><a data-social="youtube" href="#" target="_blank" rel="noopener" hidden>YouTube</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><a data-social="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="/#about">About Us</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/policies.html#terms">Terms &amp; Conditions</a></li>
+          <li><a href="/policies.html#privacy">Privacy Policy</a></li>
+          <li><a href="/policies.html#refund">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> IND Academy</p>
+      <p>An initiative of <span data-v="legalName">Brightlume Digital Media Private Limited</span>.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>
