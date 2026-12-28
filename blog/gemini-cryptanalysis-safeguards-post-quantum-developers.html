@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PLVCR6QV');}</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Cryptanalysis Safeguards: What Developers Should Know | IND Academy</title>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://indacademy.in/blog/gemini-cryptanalysis-safeguards-post-quantum-developers.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<meta name="description" content="Google DeepMind added safeguards so Gemini can&#x27;t help break widely used cryptography. What&#x27;s blocked, what still works, and how to prepare your code.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IND Academy">
+<meta property="og:title" content="Gemini Cryptanalysis Safeguards: What Developers Should Know | IND Academy">
+<meta property="og:description" content="Google DeepMind added safeguards so Gemini can&#x27;t help break widely used cryptography. What&#x27;s blocked, what still works, and how to prepare your code.">
+<meta property="og:url" content="https://indacademy.in/blog/gemini-cryptanalysis-safeguards-post-quantum-developers.html">
+<meta property="og:image" content="https://indacademy.in/assets/og-home.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Google Adds Cryptography Safeguards to Gemini: What Developers Should Know About Post-Quantum Security", "description": "Google DeepMind added safeguards so Gemini can't help break widely used cryptography. What's blocked, what still works, and how to prepare your code.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "en", "author": {"@type": "Organization", "name": "IND Academy", "url": "https://indacademy.in/"}, "publisher": {"@type": "Organization", "name": "IND Academy", "logo": {"@type": "ImageObject", "url": "https://indacademy.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://indacademy.in/blog/gemini-cryptanalysis-safeguards-post-quantum-developers.html", "image": "https://indacademy.in/assets/og-home.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IND Academy", "item": "https://indacademy.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://indacademy.in/blog/"}, {"@type": "ListItem", "position": 3, "name": "Google Adds Cryptography Safeguards to Gemini: What Developers Should Know About Post-Quantum Security", "item": "https://indacademy.in/blog/gemini-cryptanalysis-safeguards-post-quantum-developers.html"}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLVCR6QV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="nav solid" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="IND Academy home"><img src="/assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+    <div class="nav-cta"><a class="btn btn-line sm" href="/">← Back to Home</a></div>
+  </div>
+</header>
+
+<main class="page doc-page blog-post">
+  <article class="narrow">
+    <p class="post-crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>Software development</span></p>
+    <h1>Google Adds Cryptography Safeguards to Gemini: What Developers Should Know About Post-Quantum Security</h1>
+    <p class="post-meta">By the IND Academy team · 28 December 2026 · 7 min read</p>
+
+<p>If you use Gemini to help with security or cryptography code, a policy change announced on 27 December 2026 is worth knowing about. Google DeepMind said it has started rolling out safeguards on its latest Gemini models to prevent them being used to break widely used cryptography. It's part of a broader shift across the industry, and it comes with a clear message for developers: start preparing your software for post-quantum cryptography. Here's what changed, what you can still do, and what it means for everyday development.</p>
+
+<h2>What Google DeepMind announced</h2>
+<p>In a post titled "Dedicated cryptanalysis safeguards for Gemini", Google DeepMind says:</p>
+<ul>
+<li>it will update its <b>Generative AI Prohibited Use Policy</b> to make it even more explicit that using its models to reduce the security of widely used cryptography is prohibited;</li>
+<li>it has started rolling out safeguards on its latest Gemini models, which it names as <b>Carbon and Neon</b>, to prevent Gemini being used to break widely used cryptographic schemes, weaken the hardness assumptions cryptography relies on, or reduce the gap between computational complexity classes in ways that affect cryptography;</li>
+<li>it expects the guardrails to affect <b>a limited number of very specific requests</b>.</li>
+</ul>
+
+<h2>Why now</h2>
+<p>Google DeepMind explains that recent progress in cryptanalysis, the study of attacks on cryptographic schemes, shows that some widespread schemes are not as secure as previously thought against an attacker using AI or a quantum computer, and that AI is rapidly accelerating that risk.</p>
+<p>It points to a <b>2 December 2026 advisory</b> from the US National Security Agency, the Cybersecurity and Infrastructure Security Agency and the Office of the National Cyber Director, which urged an accelerated migration to <b>post-quantum encryption</b>. Google DeepMind says it joined seven other AI labs and internet companies in pledging to support that transition.</p>
+<p>It isn't alone in restricting this area. As we reported in our post on <a href="/blog/openai-gpt-6-2-cyber-security-developers.html">OpenAI's GPT-6.2 Cyber</a>, OpenAI has also added safeguards to limit misuse of its models against widely used cryptography.</p>
+
+<h2>What developers can still do with Gemini</h2>
+<p>Google DeepMind says it has taken care to minimise the impact on defensive security, education and science. According to the post, developers and researchers can still use Gemini to:</p>
+<ul>
+<li><b>port code to post-quantum cryptography</b> and secure software with cryptographic libraries;</li>
+<li>carry out <b>security reviews</b>, rewrite parts of a system for stronger security and perform defensive security operations;</li>
+<li>study cryptography and cryptanalysis algorithms at an <b>educational and textbook</b> level;</li>
+<li>generate and check <b>mathematical proofs</b>, and work on broader maths and science questions.</li>
+</ul>
+<p>Google DeepMind also acknowledges that AI guardrails for dual-use topics can occasionally cause <b>unnecessary refusals</b>, and says it's refining its safeguards to reduce false positives. So if a legitimate request is refused, rephrasing it to make the defensive or educational purpose clear may help.</p>
+
+<h2>What this means for everyday developers</h2>
+<p>Most web developers will never write cryptographic algorithms, and they shouldn't. But almost every application <b>uses</b> cryptography: HTTPS, password hashing, login tokens, encrypted databases and signed software updates. The advisory Google DeepMind cites is a reminder that the cryptography under your application may need to change over the coming years.</p>
+<p>Practical habits that will serve you well:</p>
+<ol>
+<li><b>Never write your own encryption.</b> Use well-maintained, widely used libraries and the security features of your framework.</li>
+<li><b>Keep dependencies updated.</b> Library and platform updates are how improved cryptography reaches your app.</li>
+<li><b>Know where cryptography is used in your project:</b> TLS settings, password hashing, token signing, stored secrets. You can't migrate what you haven't listed.</li>
+<li><b>Design for change.</b> Avoid hard-coding a specific algorithm throughout your code. Keeping cryptographic choices in one place makes future upgrades easier.</li>
+<li><b>Hash passwords properly</b> with a purpose-built password hashing function from a trusted library, never plain hashing or encryption.</li>
+<li><b>Ask AI for defensive help.</b> Asking an assistant to review your code for weak or outdated cryptography is exactly the kind of use Google DeepMind says remains supported.</li>
+</ol>
+
+<h2>The bigger picture: AI and security are converging</h2>
+<p>This month has shown how closely AI and security are now linked. GitHub's AI Scan added alerts for weak and classical cryptography in public preview, OpenAI has released a specialised cybersecurity model, and AI labs are adding safeguards around cryptanalysis. For developers, security can no longer be an afterthought handed to a separate team. Understanding the basics, from secrets management to authentication to cryptography, is part of writing professional software. Our guide to <a href="/blog/github-copilot-secret-scanning-api-keys-beginners.html">keeping API keys out of your code</a> covers another everyday piece.</p>
+
+<h2>What this means for careers</h2>
+<p>A migration to post-quantum cryptography will touch a huge amount of existing software. That creates work for developers who understand security basics, can find where cryptography is used in a codebase, and can upgrade it carefully with tests. It's a strong reason to take security seriously early in your career, rather than treating it as a specialist topic.</p>
+
+<h2>How this connects to IND Academy's Full Stack AI Engineer</h2>
+<p>Our <a href="/software-development.html">Full Stack AI Engineer course</a> covers authentication and web security, back ends with FastAPI and REST APIs, databases and SQL, testing, coding with AI tools such as ChatGPT, Claude, GitHub Copilot and Cursor, and Docker, CI/CD and cloud deployment. That gives you a foundation in how real applications handle security.</p>
+<p>We don't claim the course teaches cryptography or post-quantum migration, and it isn't a specialist security course. What you build is real BrightLume client projects and a GitHub portfolio of deployed work, with interview preparation and job support until you're hired.</p>
+
+    <h2>Sources</h2>
+    <ul class="post-sources"><li><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" rel="nofollow noopener" target="_blank">Google DeepMind: Dedicated cryptanalysis safeguards for Gemini (27 Dec 2026)</a></li></ul>
+    <div class="blog-cta">
+      <p class="post-tag">Software development course in Hyderabad</p>
+      <h3>Learn this with IND Academy: Full Stack AI Engineer</h3>
+      <p>Authentication, web security and testing are part of the course. Our 6-month software development course covers this live and in Telugu, and you finish with deployed projects on GitHub.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/software-development.html">See the course</a><a class="btn btn-line" href="/register.html?c=software-development">Apply for a seat</a></div>
+    </div>
+    <h2>More from the blog</h2>
+    <div class="post-list"><a class="post-card" href="/blog/how-companies-build-shared-ai-coding-agents.html"><span class="post-tag">Software development</span><h2>How Companies Build a Shared AI Coding Agent: Skills, Sandboxes and Approvals Explained</h2><p>LangChain's guide to a company coding agent shows the parts: instructions, skills, sandboxes, middleware, GitHub access and approvals. What students learn.</p><span class="post-more">Read article · 7 min read</span></a><a class="post-card" href="/blog/ai-agent-production-checklist-seven-questions.html"><span class="post-tag">Software development</span><h2>Taking an AI Agent From Demo to Production: The 7 Questions Every Developer Should Answer</h2><p>LangChain's new checklist asks 7 questions before deploying an AI agent: queues, memory, credentials, sandboxes and evals. A plain-English guide.</p><span class="post-more">Read article · 7 min read</span></a><a class="post-card" href="/blog/laptop-open-ai-models-frontier-gap-epoch.html"><span class="post-tag">AI</span><h2>Laptop-Sized AI Models Now Match Last Year's Best in About 11 Months: What Epoch AI's Data Means for Developers</h2><p>Epoch AI found open models small enough for a laptop match frontier AI about 11 months later, closer for coding, further for facts. What it means for you.</p><span class="post-more">Read article · 7 min read</span></a></div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+        <p class="foot-tag">Learn today. Build your tomorrow.</p>
+      </div>
+      <span data-wa-wrap><a class="btn btn-gold" href="#" data-wa>Chat with us on WhatsApp</a></span>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="/software-development.html">Full Stack AI Engineer</a></li>
+          <li><a href="/digital-marketing.html">AI Growth Marketing</a></li>
+          <li><a href="/video-editing.html">Motion Systems Designer</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Visit us</h4>
+        <ul class="foot-contact">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><a data-map href="#" target="_blank" rel="noopener"><span data-v="address">H. No. 7-1-28/12/1, 1st floor above Naturals, Lal Bungalow, Ameerpet, Hyderabad, Telangana 500016</span></a></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a data-tel href="#"><span data-v="phone">+91 72860 42944</span></a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><a data-social="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg><a data-social="youtube" href="#" target="_blank" rel="noopener" hidden>YouTube</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><a data-social="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="/#about">About Us</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/policies.html#terms">Terms &amp; Conditions</a></li>
+          <li><a href="/policies.html#privacy">Privacy Policy</a></li>
+          <li><a href="/policies.html#refund">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> IND Academy</p>
+      <p>An initiative of <span data-v="legalName">Brightlume Digital Media Private Limited</span>.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>
