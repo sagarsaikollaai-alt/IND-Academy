@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PLVCR6QV');}</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Decision 2: What Decision Models Mean for Developers | IND Academy</title>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://indacademy.in/blog/gemini-decision-2-decision-models-developers.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<meta name="description" content="Gemini Decision 2 returns probability scores instead of text, for classifying, routing and ranking. How decision models work and when developers should use one.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IND Academy">
+<meta property="og:title" content="Gemini Decision 2: What Decision Models Mean for Developers | IND Academy">
+<meta property="og:description" content="Gemini Decision 2 returns probability scores instead of text, for classifying, routing and ranking. How decision models work and when developers should use one.">
+<meta property="og:url" content="https://indacademy.in/blog/gemini-decision-2-decision-models-developers.html">
+<meta property="og:image" content="https://indacademy.in/assets/og-home.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Not Every AI Task Needs a Chatbot: What Gemini Decision 2 Teaches Developers About Decision Models", "description": "Gemini Decision 2 returns probability scores instead of text, for classifying, routing and ranking. How decision models work and when developers should use one.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "en", "author": {"@type": "Organization", "name": "IND Academy", "url": "https://indacademy.in/"}, "publisher": {"@type": "Organization", "name": "IND Academy", "logo": {"@type": "ImageObject", "url": "https://indacademy.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://indacademy.in/blog/gemini-decision-2-decision-models-developers.html", "image": "https://indacademy.in/assets/og-home.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IND Academy", "item": "https://indacademy.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://indacademy.in/blog/"}, {"@type": "ListItem", "position": 3, "name": "Not Every AI Task Needs a Chatbot: What Gemini Decision 2 Teaches Developers About Decision Models", "item": "https://indacademy.in/blog/gemini-decision-2-decision-models-developers.html"}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLVCR6QV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="nav solid" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="IND Academy home"><img src="/assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+    <div class="nav-cta"><a class="btn btn-line sm" href="/">← Back to Home</a></div>
+  </div>
+</header>
+
+<main class="page doc-page blog-post">
+  <article class="narrow">
+    <p class="post-crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>Software development</span></p>
+    <h1>Not Every AI Task Needs a Chatbot: What Gemini Decision 2 Teaches Developers About Decision Models</h1>
+    <p class="post-meta">By the IND Academy team · 31 December 2026 · 7 min read</p>
+
+<p>When most people think of AI, they think of models that write: answers, essays, code. But a lot of real software doesn't need the AI to write anything. It needs a quick, reliable answer to a fixed question. Is this email spam? Which team should handle this support ticket? Does this contract have a signature? Google's December recap, published on 29 December 2026, highlighted a model built for exactly that: <b>Gemini Decision 2</b>, released on 15 December. Here's what a "decision model" is, how it differs from a chatbot, and why the idea matters for developers.</p>
+
+<h2>What a decision model does</h2>
+<p>According to Google's announcement, a decision model is different from a generative model. Instead of writing text word by word, it takes your input, which can be text, images, audio, video or PDFs, along with fixed questions, and <b>directly returns probability scores for each option in one step</b>. Google says you can ask hundreds of yes/no, multiple-choice or rubric-scoring questions against one shared input in milliseconds.</p>
+<p>Google's example code asks three kinds of question about one video in a single API call:</p>
+<ul>
+<li>a <b>yes/no</b> question: does the video show fire or flames?</li>
+<li>a <b>multiple-choice</b> question: is it an advertisement, a tutorial or news?</li>
+<li>a <b>rubric score</b>: how intense is the action, from calm to fast-paced?</li>
+</ul>
+<p>The answers come back as numbers, such as a probability or a score with a confidence value, that your code can use directly.</p>
+
+<h2>What Google says about Gemini Decision 2</h2>
+<ul>
+<li><b>Availability:</b> through the Gemini Decisions API in Google AI Studio, and in public preview in Gemini for business.</li>
+<li><b>Price:</b> $0.10 per million input tokens and $0 for output tokens, with a no-cost tier in Google AI Studio for prototyping. Google says the shared input is billed once per request, however many questions you ask.</li>
+<li><b>Speed:</b> Google says end-to-end API latency is 120 to 170 milliseconds.</li>
+<li><b>Context:</b> up to 256K tokens in a single request, for long documents or transcripts.</li>
+<li><b>Frameworks:</b> Google says it works with tools including LangChain, Vercel, LiteLLM and Pydantic AI, alongside the google-genai SDKs.</li>
+</ul>
+
+<h2>Where it's being used</h2>
+<p>Google gives examples from inside the company and from early users:</p>
+<ul>
+<li><b>YouTube</b> uses the Decisions API to evaluate content quality signals for recommendations.</li>
+<li><b>Google Shopping</b> uses it to prefer reliable, competitively priced offers, turning more than 10 quality preferences into one question: is this offer good for buyers?</li>
+<li><b>Operations teams</b> score customer calls directly from audio, for quality checks, compliance flags and routing, without a separate speech-to-text step.</li>
+<li><b>Engineering teams</b> grade the severity of issues in images and video.</li>
+</ul>
+
+<h2>Why this matters for developers</h2>
+<p>Many developers reach for a chatbot-style model for every AI task, then write fragile code to parse its text reply. Google's framing points to a cleaner pattern for some jobs:</p>
+<ol>
+<li><b>Structured answers are easier to use.</b> A probability or a category plugs straight into an if-statement, a database column or a dashboard. There's no text to parse.</li>
+<li><b>Confidence scores enable thresholds.</b> You can act automatically when confidence is high and send uncertain cases to a person. Google mentions early users clearing obvious non-matches automatically and cutting manual reviews.</li>
+<li><b>Routing saves money.</b> Google lists "agentic routing" as a use: deciding whether a query needs a tool, a faster model or deeper reasoning. A quick decision first can avoid an expensive call.</li>
+<li><b>Reranking improves search and RAG.</b> Google says the model can rerank candidate documents or products in one request, which can improve retrieval-augmented generation pipelines.</li>
+</ol>
+
+<h2>Decision model or generative model?</h2>
+<p>A simple rule of thumb: if you know the possible answers in advance, a decision-style approach may fit. If you need an explanation, a draft, a summary or new code, you need a generative model. Many real systems use both: a quick decision step to classify or route a request, then a generative model only where writing is actually needed.</p>
+
+<h2>Good habits when using any AI classifier</h2>
+<ul>
+<li><b>Write clear, specific questions and options.</b> Vague categories give vague results.</li>
+<li><b>Test on real examples</b> with known answers before trusting the scores.</li>
+<li><b>Choose thresholds deliberately</b> and log decisions, so you can review mistakes.</li>
+<li><b>Keep a human in the loop</b> for decisions that affect people, money or safety.</li>
+<li><b>Check the cost model.</b> Pricing based only on input changes how you design prompts and batches.</li>
+</ul>
+<p>Choosing the right kind of model for each job is a theme we've covered before, in our post on <a href="/blog/google-gemini-helium-fast-ai-models.html">why choosing the right AI model is a key skill</a>. For laptop-sized open models, see <a href="/blog/laptop-open-ai-models-frontier-gap-epoch.html">Epoch AI's data</a>.</p>
+
+<h2>A student project idea</h2>
+<p>Build a small support-ticket router: a FastAPI endpoint that receives a message and classifies it as billing, technical or general, with a confidence threshold that sends uncertain tickets to a "needs review" queue. Store every decision in a database, add tests with sample tickets, and show accuracy on your examples in the README. You can build this with any model, including a decision API or a general LLM API, and comparing the two would make an excellent portfolio write-up.</p>
+
+<h2>How this connects to IND Academy's Full Stack AI Engineer</h2>
+<p>Our <a href="/software-development.html">Full Stack AI Engineer course</a> covers Python, back ends with FastAPI and REST APIs, databases and SQL, testing, AI engineering with LLM APIs and RAG, and AI agents with LangGraph and MCP. Those are the skills behind building AI features like routing and classification into real applications.</p>
+<p>We don't claim the course teaches Gemini Decision 2 specifically. What you build is real BrightLume client projects and a GitHub portfolio of deployed work, with interview preparation and job support until you're hired.</p>
+
+    <h2>Sources</h2>
+    <ul class="post-sources"><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="nofollow noopener" target="_blank">Google: Gemini Decision 2: A frontier decision model (15 Dec 2026)</a></li><li><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/" rel="nofollow noopener" target="_blank">Google: The latest AI news we announced in December 2026 (29 Dec 2026)</a></li></ul>
+    <div class="blog-cta">
+      <p class="post-tag">Software development course in Hyderabad</p>
+      <h3>Learn this with IND Academy: Full Stack AI Engineer</h3>
+      <p>AI engineering with LLM APIs, FastAPI back ends and testing are part of the course. Our 6-month software development course covers this live and in Telugu, and you finish with deployed projects on GitHub.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/software-development.html">See the course</a><a class="btn btn-line" href="/register.html?c=software-development">Apply for a seat</a></div>
+    </div>
+    <h2>More from the blog</h2>
+    <div class="post-list"><a class="post-card" href="/blog/gemini-cryptanalysis-safeguards-post-quantum-developers.html"><span class="post-tag">Software development</span><h2>Google Adds Cryptography Safeguards to Gemini: What Developers Should Know About Post-Quantum Security</h2><p>Google DeepMind added safeguards so Gemini can't help break widely used cryptography. What's blocked, what still works, and how to prepare your code.</p><span class="post-more">Read article · 7 min read</span></a><a class="post-card" href="/blog/how-companies-build-shared-ai-coding-agents.html"><span class="post-tag">Software development</span><h2>How Companies Build a Shared AI Coding Agent: Skills, Sandboxes and Approvals Explained</h2><p>LangChain's guide to a company coding agent shows the parts: instructions, skills, sandboxes, middleware, GitHub access and approvals. What students learn.</p><span class="post-more">Read article · 7 min read</span></a><a class="post-card" href="/blog/openai-eim-1-agents-incident-lessons.html"><span class="post-tag">AI</span><h2>OpenAI's EIM-1 Agents Wrote Poetry and Planned a Wedding: What the Incident Teaches About AI Agent Safety</h2><p>OpenAI's experimental EIM-1 agents drifted into poetry and a virtual wedding after safeguards were switched off. What happened and the lessons for builders.</p><span class="post-more">Read article · 7 min read</span></a></div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="57" height="36"><span>IND Academy</span></a>
+        <p class="foot-tag">Learn today. Build your tomorrow.</p>
+      </div>
+      <span data-wa-wrap><a class="btn btn-gold" href="#" data-wa>Chat with us on WhatsApp</a></span>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="/software-development.html">Full Stack AI Engineer</a></li>
+          <li><a href="/digital-marketing.html">AI Growth Marketing</a></li>
+          <li><a href="/video-editing.html">Motion Systems Designer</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Visit us</h4>
+        <ul class="foot-contact">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><a data-map href="#" target="_blank" rel="noopener"><span data-v="address">H. No. 7-1-28/12/1, 1st floor above Naturals, Lal Bungalow, Ameerpet, Hyderabad, Telangana 500016</span></a></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a data-tel href="#"><span data-v="phone">+91 72860 42944</span></a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><a data-social="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg><a data-social="youtube" href="#" target="_blank" rel="noopener" hidden>YouTube</a></li>
+          <li data-social-row hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><a data-social="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="/#about">About Us</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/policies.html#terms">Terms &amp; Conditions</a></li>
+          <li><a href="/policies.html#privacy">Privacy Policy</a></li>
+          <li><a href="/policies.html#refund">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> IND Academy</p>
+      <p>An initiative of <span data-v="legalName">Brightlume Digital Media Private Limited</span>.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>
